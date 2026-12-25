@@ -1,0 +1,12 @@
+name = "olom-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# القاعدة بتتعمل أوتوماتيك من الـAction، والـid بيتحط هنا وقت النشر.
+[[d1_databases]]
+binding = "DB"
+database_name = "olom-db"
+database_id = "PUT_DATABASE_ID_HERE"
+
+[vars]
+ALLOWED_ORIGINS = "https://mohamedhafez53-art.github.io"
