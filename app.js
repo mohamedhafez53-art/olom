@@ -10,10 +10,12 @@
   var state = loadState();
   var pendingResult = null;   // نتيجة امتحان لسه متسلّمة
   var pendingCode = null;     // كود التأكيد (نسخة تجريبية)
+  var pendingServerCode = null; // كود التأكيد اللي جاي من السيرفر (وضع تجريبي)
   var pendingSignup = null;
   var yt = { player: null, timer: null, last: 0, lessonId: null, acc: 0, dur: 0 };
   var Cloud = window.Cloud || { enabled: function () { return false; } };
   function sync(fn) { try { if (Cloud.enabled && Cloud.enabled()) fn(Cloud); } catch (e) {} }
+  function serverMode() { try { return !!(window.Cloud && Cloud.enabled && Cloud.enabled()); } catch (e) { return false; } }
 
   /* ============ أدوات ============ */
   function esc(s) {
@@ -163,6 +165,25 @@
       document.getElementById("lgBtn").onclick = function () {
         var phone = Core.normalizePhone(document.getElementById("lgPhone").value);
         var pin = document.getElementById("lgPin").value.trim();
+        if (serverMode()) {
+          Cloud.login(phone, pin).then(function (res) {
+            if (!res || res.error || !res.token) {
+              var code = (res && res.data && res.data.error) || "";
+              if (code === "not_registered") return showErr("lgErr", "الرقم ده مش مسجل. اضغط «طالب جديد».");
+              return showErr("lgErr", "الرقم السري غلط.");
+            }
+            var stu = res.student || {};
+            state.students[phone] = state.students[phone] || {
+              phone: phone, name: stu.name || "طالب", parentPhone: stu.parentPhone || "",
+              gradeId: stu.gradeId || CONTENT.grades[0].id, pinHash: Core.hash(pin),
+              createdAt: stu.createdAt || new Date().toISOString(), verifiedAt: new Date().toISOString()
+            };
+            state.progress[phone] = state.progress[phone] || Core.emptyProgress();
+            state.session = phone; save();
+            go("/home");
+          });
+          return;
+        }
         var st = state.students[phone];
         if (!st) return showErr("lgErr", "الرقم ده مش مسجل. اضغط «طالب جديد».");
         if (st.pinHash !== Core.hash(pin)) return showErr("lgErr", "الرقم السري غلط.");
@@ -182,7 +203,22 @@
         if (parent === phone) return showErr("rgErr", "رقم ولي الأمر لازم يكون مختلف عن رقم الطالب.");
         if (!/^\d{4,6}$/.test(pin)) return showErr("rgErr", "الرقم السري 4 لـ 6 أرقام.");
         if (state.students[phone]) return showErr("rgErr", "الرقم ده مسجل قبل كده — ادخل بيه من صفحة الدخول.");
+        var btn = document.getElementById("rgBtn");
         pendingSignup = { name: name, phone: phone, parentPhone: parent, gradeId: gradeId, pinHash: Core.hash(pin), pin: pin };
+        if (serverMode()) {
+          btn.disabled = true;
+          Cloud.register({ name: name, phone: phone, parentPhone: parent, gradeId: gradeId, pin: pin }).then(function (res) {
+            btn.disabled = false;
+            if (!res || res.error) {
+              var code = (res && res.data && res.data.error) || "";
+              if (code === "already_registered") return showErr("rgErr", "الرقم ده مسجل قبل كده — ادخل بيه من صفحة الدخول.");
+              return showErr("rgErr", "مش قادر أسجّل دلوقتي — اتأكد من النت وجرب تاني.");
+            }
+            pendingServerCode = res.code || null;
+            renderVerify();
+          });
+          return;
+        }
         pendingCode = Core.makeCode();
         renderVerify();
       };
@@ -194,14 +230,31 @@
     if (d) d.innerHTML = '<div class="note bad">' + esc(msg) + "</div>";
   }
 
+  function finishSignup(s) {
+    state.students[s.phone] = {
+      phone: s.phone, name: s.name, parentPhone: s.parentPhone, gradeId: s.gradeId,
+      pinHash: s.pinHash, createdAt: new Date().toISOString(), verifiedAt: new Date().toISOString()
+    };
+    state.progress[s.phone] = state.progress[s.phone] || Core.emptyProgress();
+    state.progress[s.phone].startedAt = state.progress[s.phone].startedAt || new Date().toISOString();
+    state.session = s.phone; save();
+    pendingSignup = { pin: s.pin };
+    pendingCode = null; pendingServerCode = null;
+    toast("تم التسجيل — أهلاً بيك", "ok");
+    go("/home");
+  }
+
   function renderVerify() {
     tabbar.hidden = true;
+    var codeNote = pendingServerCode
+      ? '<div class="note gold"><b>نسخة تجريبية:</b> مفيش رسايل SMS متوصلة لسه، فالكود بيظهر هنا. الكود: <b style="letter-spacing:2px">' + pendingServerCode + "</b></div>"
+      : '<div class="note"><b>اتأكد من موبايلك:</b> الكود بيوصلك في رسالة على الرقم اللي فوق.</div>';
     app.innerHTML =
       '<div class="auth-wrap screen">' +
         '<h1>تأكيد موبايل الطالب</h1>' +
         '<p class="sub">بعتنالك كود من 6 أرقام على ' + ltr(Core.formatPhone(pendingSignup.phone)) + "</p>" +
         '<div class="card">' +
-          '<div class="note gold"><b>نسخة تجريبية:</b> مفيش رسايل SMS متوصلة لسه، فالكود بيظهر هنا. الكود: <b style="letter-spacing:2px">' + pendingCode + "</b></div>" +
+          codeNote +
           '<div class="field"><label for="vCode">اكتب الكود</label><input id="vCode" class="code-input ltr" inputmode="numeric" maxlength="6" placeholder="______"></div>' +
           '<div id="vErr"></div>' +
           '<button class="btn" id="vBtn" type="button">تأكيد</button>' +
@@ -214,25 +267,36 @@
       "</div>";
     document.getElementById("vBtn").onclick = function () {
       var v = document.getElementById("vCode").value.trim();
-      if (v !== pendingCode) return showErr("vErr", "الكود غلط، جرب تاني.");
       var s = pendingSignup;
-      state.students[s.phone] = {
-        phone: s.phone, name: s.name, parentPhone: s.parentPhone, gradeId: s.gradeId,
-        pinHash: s.pinHash, createdAt: new Date().toISOString(), verifiedAt: new Date().toISOString()
-      };
-      state.progress[s.phone] = state.progress[s.phone] || Core.emptyProgress();
-      state.progress[s.phone].startedAt = state.progress[s.phone].startedAt || new Date().toISOString();
-      state.session = s.phone; save();
-      sync(function (c) {
-        c.register({ name: s.name, phone: s.phone, parentPhone: s.parentPhone, gradeId: s.gradeId, pin: s.pin })
-          .then(function () { return c.verify(s.phone, v); });
-      });
-      pendingSignup = { pin: s.pin };
-      pendingCode = null;
-      toast("تم التسجيل — أهلاً بيك", "ok");
-      go("/home");
+      var btn = document.getElementById("vBtn");
+      if (serverMode()) {
+        btn.disabled = true;
+        Cloud.verify(s.phone, v).then(function (res) {
+          btn.disabled = false;
+          if (!res || res.error || !res.token) {
+            var code = (res && res.data && res.data.error) || "";
+            if (code === "bad_code") return showErr("vErr", "الكود غلط، جرب تاني.");
+            if (code === "code_expired") return showErr("vErr", "الكود انتهت صلاحيته — اضغط «كود جديد».");
+            return showErr("vErr", "مش قادر أأكد الموبايل دلوقتي — جرب تاني.");
+          }
+          finishSignup(s);
+        });
+        return;
+      }
+      if (v !== pendingCode) return showErr("vErr", "الكود غلط، جرب تاني.");
+      finishSignup(s);
     };
     document.getElementById("vAgain").onclick = function () {
+      if (serverMode()) {
+        var s2 = pendingSignup;
+        Cloud.register({ name: s2.name, phone: s2.phone, parentPhone: s2.parentPhone, gradeId: s2.gradeId, pin: s2.pin }).then(function (res) {
+          if (!res || res.error) return showErr("vErr", "مش قادر أبعت كود جديد دلوقتي — جرب تاني.");
+          pendingServerCode = res.code || null;
+          renderVerify();
+          toast("بعتنالك كود جديد", "ok");
+        });
+        return;
+      }
       pendingCode = Core.makeCode(); renderVerify();
     };
     document.getElementById("vBack").onclick = function () { go("/register"); };
@@ -745,7 +809,7 @@
       '<button class="btn ghost" type="button" data-go="/teacher">افتح لوحة الأستاذ</button></div>' +
       '<div class="btn-row"><button class="btn ghost" id="logoutBtn" type="button">خروج</button>' +
       '<button class="btn ghost" id="resetBtn" type="button">تصفير تقدمي</button></div>' +
-      '<p class="foot">' + esc(P.version) + " · البيانات على جهازك بس</p></div>";
+      '<p class="foot">' + esc(P.version) + (serverMode() ? " · حسابك محفوظ على السيرفر" : " · البيانات على جهازك بس") + "</p></div>";
     app.innerHTML = html;
     bindGo();
     document.getElementById("logoutBtn").onclick = function () { state.session = null; save(); go("/login"); };
@@ -953,6 +1017,13 @@
       navigator.serviceWorker.register("sw.js").catch(function () {});
     });
   }
+
+  try {
+    var bb = document.getElementById("betaBar");
+    if (bb) bb.textContent = serverMode()
+      ? "نسخة تجريبية — حسابك محفوظ على السيرفر، والكود بيظهر على الشاشة لحد ما نوصّل SMS"
+      : "نسخة تجريبية — بياناتك على جهازك، ولسه مفيش SMS ولا سيرفر";
+  } catch (e) {}
 
   window.addEventListener("hashchange", route);
   route();

@@ -46,19 +46,19 @@
 
     register: function (student) {
       if (!enabled()) return Promise.resolve(null);
-      return req("/register", { method: "POST", body: student }).catch(function () { return null; });
+      return req("/register", { method: "POST", body: student }).catch(function (e) { return { error: e.message, data: e.data }; });
     },
     verify: function (phone, code) {
       if (!enabled()) return Promise.resolve(null);
       return req("/verify", { method: "POST", body: { phone: phone, code: code } })
         .then(function (r) { if (r && r.token) setToken(r.token); return r; })
-        .catch(function () { return null; });
+        .catch(function (e) { return { error: e.message, data: e.data }; });
     },
     login: function (phone, pin) {
       if (!enabled()) return Promise.resolve(null);
       return req("/login", { method: "POST", body: { phone: phone, pin: pin } })
         .then(function (r) { if (r && r.token) setToken(r.token); return r; })
-        .catch(function () { return null; });
+        .catch(function (e) { return { error: e.message, data: e.data }; });
     },
     me: function () {
       if (!enabled() || !token()) return Promise.resolve(null);
