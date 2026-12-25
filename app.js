@@ -58,6 +58,13 @@
     if (n >= 3 && n <= 10) return n + " " + few;
     return n + " " + many;
   }
+  function lessonLabel(lesson) {
+    var ch = Core.findChapterOfLesson(CONTENT, lesson.id);
+    var chs = Core.allChapters(CONTENT);
+    var ci = chs.map(function (c) { return c.id; }).indexOf(ch ? ch.id : "");
+    var li = ch ? (ch.lessons || []).map(function (l) { return l.id; }).indexOf(lesson.id) : 0;
+    return "الدرس " + (li + 1) + " من الفصل " + (ci + 1);
+  }
   function ltr(v) {
     return '<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">' + esc(v) + "</span>";
   }
@@ -248,10 +255,10 @@
     if (next) {
       html += '<div class="card" style="margin-top:14px">' +
         '<div class="row between" style="margin-bottom:6px">' +
-          '<span class="badge gold">كمّل من هنا</span>' +
+          '<span class="badge gold">كمل من هنا</span>' +
           '<span class="sub" style="margin:0">' + esc(next.chapter.name) + "</span>" +
         "</div>" +
-        '<h3 style="font-size:17px">' + esc(next.lesson.code) + " — " + esc(next.lesson.name) + "</h3>" +
+        '<h3 style="font-size:17px">' + esc(next.lesson.name) + "</h3>" +
         '<p class="sub" style="margin-bottom:12px">' +
           (next.state.watchedPct ? "شوفت " + next.state.watchedPct + "٪ من الفيديو" : "الفيديو لسه ما اتفتحش") +
         "</p>" +
@@ -379,7 +386,7 @@
     var html = '<div class="screen">' +
       '<a href="#/chapter/' + esc(ch.id) + '" class="sub" style="display:inline-block;margin-bottom:6px">‹ ' + esc(ch.name) + "</a>" +
       "<h1>" + esc(lesson.name) + "</h1>" +
-      '<p class="sub">الدرس ' + esc(lesson.code) + " · " + plural(vids.length, "فيديو واحد", "فيديوهات", "فيديو") + "</p>";
+      '<p class="sub">' + lessonLabel(lesson) + " · " + plural(vids.length, "فيديو واحد", "فيديوهات", "فيديو") + "</p>";
 
     if (first) {
       html += '<div class="player"><div id="ytHost"></div></div>' +
@@ -463,7 +470,8 @@
     var host = document.getElementById("ytHost");
     if (!host) return;
     host.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) +
-      '?enablejsapi=1&rel=0&modestbranding=1&playsinline=1&hl=ar" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="فيديو الدرس"></iframe>';
+      '?enablejsapi=1&rel=0&modestbranding=1&playsinline=1&hl=ar&origin=' + encodeURIComponent(location.origin) +
+      '" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="فيديو الدرس"></iframe>';
     ensureYT(function () {
       try {
         var frame = host.querySelector("iframe");
