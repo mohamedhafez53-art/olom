@@ -3,8 +3,12 @@
 # بيشتغل من GitHub Actions. محتاج سرّين: CF_API_TOKEN و CF_ACCOUNT_ID.
 set -euo pipefail
 
-if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
-  echo "السر لسه مش موجود (CF_API_TOKEN / CF_ACCOUNT_ID) — مفيش حاجة تتعمل."
+# رقم الحساب مش سر — بنستخدم اللي معانا لو مش متحدد في البيئة.
+CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-${CF_ACCOUNT_ID:-c2bcc0c96ccf3fc6a4bf3dc1156fc6e7}}"
+export CLOUDFLARE_ACCOUNT_ID
+
+if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+  echo "السر CLOUDFLARE_API_TOKEN لسه مش موجود — مفيش حاجة تتعمل."
   exit 0
 fi
 
