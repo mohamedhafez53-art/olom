@@ -9,9 +9,12 @@ fi
 npm i -g wrangler@3 >/dev/null 2>&1
 
 if [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
-  ACC=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-    https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id // empty')
-  if [ -z "$ACC" ]; then echo "::error::التوكن مش قادر يقرا الحساب"; exit 1; fi
+  ACC=$(wrangler whoami 2>/dev/null | grep -oE '[0-9a-f]{32}' | head -1)
+  if [ -z "$ACC" ]; then
+    ACC=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+      https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id // empty')
+  fi
+  if [ -z "$ACC" ]; then echo "::error::مش قادر أحدد حساب Cloudflare من التوكن"; exit 1; fi
   export CLOUDFLARE_ACCOUNT_ID="$ACC"
 fi
 echo "الحساب: $CLOUDFLARE_ACCOUNT_ID"
