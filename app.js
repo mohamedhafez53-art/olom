@@ -12,6 +12,8 @@
   var pendingCode = null;     // كود التأكيد (نسخة تجريبية)
   var pendingSignup = null;
   var yt = { player: null, timer: null, last: 0, lessonId: null, acc: 0, dur: 0 };
+  var Cloud = window.Cloud || { enabled: function () { return false; } };
+  function sync(fn) { try { if (Cloud.enabled && Cloud.enabled()) fn(Cloud); } catch (e) {} }
 
   /* ============ أدوات ============ */
   function esc(s) {
@@ -180,7 +182,7 @@
         if (parent === phone) return showErr("rgErr", "رقم ولي الأمر لازم يكون مختلف عن رقم الطالب.");
         if (!/^\d{4,6}$/.test(pin)) return showErr("rgErr", "الرقم السري 4 لـ 6 أرقام.");
         if (state.students[phone]) return showErr("rgErr", "الرقم ده مسجل قبل كده — ادخل بيه من صفحة الدخول.");
-        pendingSignup = { name: name, phone: phone, parentPhone: parent, gradeId: gradeId, pinHash: Core.hash(pin) };
+        pendingSignup = { name: name, phone: phone, parentPhone: parent, gradeId: gradeId, pinHash: Core.hash(pin), pin: pin };
         pendingCode = Core.makeCode();
         renderVerify();
       };
@@ -221,7 +223,12 @@
       state.progress[s.phone] = state.progress[s.phone] || Core.emptyProgress();
       state.progress[s.phone].startedAt = state.progress[s.phone].startedAt || new Date().toISOString();
       state.session = s.phone; save();
-      pendingSignup = null; pendingCode = null;
+      sync(function (c) {
+        c.register({ name: s.name, phone: s.phone, parentPhone: s.parentPhone, gradeId: s.gradeId, pin: s.pin })
+          .then(function () { return c.verify(s.phone, v); });
+      });
+      pendingSignup = { pin: s.pin };
+      pendingCode = null;
       toast("تم التسجيل — أهلاً بيك", "ok");
       go("/home");
     };
@@ -516,9 +523,11 @@
   function flushWatch() {
     if (!yt.lessonId || yt.acc < 3) return;
     var prog = myProgress();
+    var sent = yt.acc;
     Core.addWatch(prog, yt.lessonId, yt.acc, yt.dur);
     yt.acc = 0;
     save();
+    sync(function (c) { c.watch({ lessonId: yt.lessonId, seconds: Math.round(sent), duration: Math.round(yt.dur || 0) }); });
     var st = Core.lessonState(prog, Core.findLesson(CONTENT, yt.lessonId), CONTENT);
     var bar = document.getElementById("watchBar"), badge = document.getElementById("watchBadge");
     if (bar) bar.style.width = st.watchedPct + "%";
@@ -581,6 +590,10 @@
       var res = Core.gradeExam(lesson.exam, answers);
       Core.addAttempt(prog, examId, res);
       save();
+      sync(function (c) {
+        c.attempt({ examId: examId, lessonId: lesson.id, chapterId: (Core.findChapterOfLesson(CONTENT, lesson.id) || {}).id || "",
+          answers: res.answers, correct: res.correct, total: res.total });
+      });
       pendingResult = { examId: examId, lessonId: lesson.id, result: res, wasPractice: isPractice, firstPct: isPractice ? att[0].pct : null };
       go("/result/" + examId);
     };
