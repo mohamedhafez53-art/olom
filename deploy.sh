@@ -1,46 +1,100 @@
 #!/usr/bin/env bash
+# نشر منصة الدروس: قاعدة D1 + الجداول + الـWorker + ربط اللينك في config.js
+# بيشتغل من GitHub Actions. محتاج سرّين: CF_API_TOKEN و CF_ACCOUNT_ID.
 set -euo pipefail
 
-if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
-  echo "::error::السر CLOUDFLARE_API_TOKEN مش موجود في المستودع (Settings > Secrets and variables > Actions)"
-  exit 1
-fi
-
-npm i -g wrangler@3 >/dev/null 2>&1
-
-if [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
-  ACC=$(wrangler whoami 2>/dev/null | grep -oE '[0-9a-f]{32}' | head -1)
-  if [ -z "$ACC" ]; then
-    ACC=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-      https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id // empty')
-  fi
-  if [ -z "$ACC" ]; then echo "::error::مش قادر أحدد حساب Cloudflare من التوكن"; exit 1; fi
-  export CLOUDFLARE_ACCOUNT_ID="$ACC"
-fi
-echo "الحساب: $CLOUDFLARE_ACCOUNT_ID"
-
-DB_ID=$(wrangler d1 list --json | jq -r '[.[] | select(.name=="olom-db")][0].uuid // empty')
-if [ -z "$DB_ID" ]; then
-  wrangler d1 create olom-db --json > /tmp/db.json
-  DB_ID=$(jq -r '.uuid' /tmp/db.json)
-fi
-echo "قاعدة البيانات: $DB_ID"
-sed -i "s/PUT_DATABASE_ID_HERE/$DB_ID/" wrangler.toml
-
-wrangler d1 execute olom-db --remote --yes --file=./schema.sql
-
-wrangler deploy 2>&1 | tee /tmp/deploy.txt
-API_URL=$(grep -oE 'https://[a-zA-Z0-9._-]+\.workers\.dev' /tmp/deploy.txt | head -1)
-if [ -z "$API_URL" ]; then echo "::error::مش لاقي لينك الـWorker في ناتج النشر"; exit 1; fi
-echo "لينك الـAPI: $API_URL"
-
-sed -i "s|window.OLOM_API = \"[^\"]*\"|window.OLOM_API = \"$API_URL\"|" config.js
-if git diff --quiet config.js; then
-  echo "config.js مش محتاج تغيير"
+if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+  echo "السر لسه مش موجود (CF_API_TOKEN / CF_ACCOUNT_ID) — مفيش حاجة تتعمل."
   exit 0
 fi
-git config user.name "olom-bot"
-git config user.email "actions@users.noreply.github.com"
-git add config.js
-git commit -m "ربط المنصة بالـAPI: $API_URL"
-git push
+
+DB_NAME="olom-db"
+WORKER="olom-api"
+API_URL_FILE="/tmp/api_url.txt"
+rm -f "$API_URL_FILE"
+
+echo "== أدوات"
+node --version
+npx --yes wrangler@3 --version
+
+d1_id() {
+  npx --yes wrangler@3 d1 list --json 2>/dev/null \
+    | python3 -c "import json,sys
+try:
+    d=json.load(sys.stdin)
+except Exception:
+    d=[]
+print(next((x.get('uuid','') for x in d if x.get('name')=='$DB_NAME'),''))"
+}
+
+echo "== قاعدة D1"
+DB_ID="$(d1_id)"
+if [ -z "$DB_ID" ]; then
+  echo "بنعمل قاعدة $DB_NAME"
+  npx --yes wrangler@3 d1 create "$DB_NAME" || true
+  DB_ID="$(d1_id)"
+fi
+if [ -z "$DB_ID" ]; then
+  echo "فشل إنشاء/قراءة قاعدة D1"; exit 1
+fi
+echo "database_id = $DB_ID"
+
+python3 - "$DB_ID" <<'PY'
+import re,sys
+p='wrangler.toml'
+s=open(p,encoding='utf-8').read()
+s=re.sub(r'database_id\s*=\s*".*?"', f'database_id = "{sys.argv[1]}"', s)
+open(p,'w',encoding='utf-8').write(s)
+print('wrangler.toml اتظبط')
+PY
+
+echo "== الجداول"
+npx --yes wrangler@3 d1 execute "$DB_NAME" --remote --file=schema.sql -y
+
+echo "== نشر الـWorker"
+npx --yes wrangler@3 deploy 2>&1 | tee /tmp/deploy.log
+
+URL="$(grep -Eo 'https://[a-z0-9-]+\.workers\.dev' /tmp/deploy.log | head -1)"
+if [ -z "$URL" ]; then
+  URL="$(npx --yes wrangler@3 deployments list 2>/dev/null | grep -Eo 'https://[a-z0-9-]+\.workers\.dev' | head -1 || true)"
+fi
+if [ -z "$URL" ]; then
+  echo "مش لاقي لينك الـworkers.dev في مخرجات النشر"; exit 1
+fi
+echo "API = $URL"
+echo "$URL" > "$API_URL_FILE"
+
+echo "== فحص الصحة"
+for i in 1 2 3 4 5 6; do
+  if curl -fsS --max-time 20 "$URL/health" ; then echo; break; fi
+  echo "محاولة $i لسه..." ; sleep 10
+done
+
+echo "== ربط اللينك في config.js"
+python3 - "$URL" <<'PY'
+import re,sys
+url=sys.argv[1]
+p='config.js'
+s=open(p,encoding='utf-8').read()
+new=re.sub(r'window\.OLOM_API\s*=\s*"[^"]*"', f'window.OLOM_API = "{url}"', s)
+if new!=s:
+    open(p,'w',encoding='utf-8').write(new)
+    print('config.js اتحدّث')
+else:
+    print('config.js زي ما هو')
+PY
+
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+  git config user.name "olom-bot"
+  git config user.email "actions@users.noreply.github.com"
+  if ! git diff --quiet -- config.js wrangler.toml; then
+    git add config.js wrangler.toml
+    git commit -m "نشر تلقائي: لينك الـAPI في config.js"
+    git push
+    echo "الكوميت رجع للمستودع"
+  else
+    echo "مفيش تغيير في config.js"
+  fi
+fi
+
+echo "تمام ✅  $URL"
