@@ -669,10 +669,203 @@ window.CONTENT = {
         }
       ]
     },
+    {
+      id: "sci5-t1",
+      name: "علوم — الخامس الابتدائي",
+      term: "الترم الأول",
+      subject: "العلوم",
+      grade: "الصف الخامس الابتدائي",
+      chapters: [
+        {
+          id: "sci5-c1", name: "العظام والعضلات",
+          lessons: [
+            {
+              id: "sci5-l1-1", code: "١-١", name: "العظام والعضلات",
+              videos: [{ id: "rQmylf0Q1PM", title: "العظام والعضلات" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l1-2", code: "١-٢", name: "تركيب العظام",
+              videos: [{ id: "QDibS-TS91Q", title: "تركيب العظام" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l1-3", code: "١-٣", name: "الهيكل العظمي الكامل للجسم",
+              videos: [{ id: "7mHj7ifyW2c", title: "الهيكل العظمي الكامل للجسم" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l1-4", code: "١-٤", name: "أجسام الحيوانات",
+              videos: [{ id: "-Qb68vsaLM4", title: "أجسام الحيوانات" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "sci5-c2", name: "التغيرات في الفصول",
+          lessons: [
+            {
+              id: "sci5-l2-1", code: "٢-١", name: "التغيرات خلال السنة",
+              videos: [{ id: "J9Z9a1Bmwro", title: "التغيرات خلال السنة" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l2-2", code: "٢-٢", name: "الحيوانات ودرجة الحرارة",
+              videos: [{ id: "jk4QcjIJQr4", title: "الحيوانات ودرجة الحرارة" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "sci5-c3", name: "شروط الإنبات",
+          lessons: [
+            {
+              id: "sci5-l3-1", code: "١-٣", name: "ما بداخل البذرة",
+              videos: [{ id: "GwC8VENkQas", title: "ما بداخل البذرة" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l3-2", code: "٢-٣", name: "الماء والإنبات",
+              videos: [{ id: "xkqHwkJ26Mc", title: "الماء والإنبات" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l3-3", code: "٣-٣", name: "الهواء والإنبات",
+              videos: [{ id: "Pt9OdFLieto", title: "الهواء والإنبات" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l3-4", code: "٤-٣", name: "درجة الحرارة والإنبات",
+              videos: [{ id: "Xoo0mzZOmc8", title: "درجة الحرارة والإنبات" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l3-5", code: "٥-٣", name: "ملخص الإنبات",
+              videos: [{ id: "yaiQ8vhRnN0", title: "ملخص الإنبات" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "sci5-c4", name: "شروط النمو",
+          lessons: [
+            {
+              id: "sci5-l4-1", code: "١-٤", name: "ضوء الشمس والنمو",
+              videos: [{ id: "7mA_GdUtJrU", title: "ضوء الشمس والنمو" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l4-2", code: "٢-٤", name: "السماد والنمو",
+              videos: [{ id: "vmFNm03QGpA", title: "السماد والنمو" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "sci5-c5", name: "من الزهرة للثمرة",
+          lessons: [
+            {
+              id: "sci5-l5-1", code: "١-٥", name: "تركيب زهرة نبات اللوف",
+              videos: [{ id: "KeC50Z_QFTE", title: "تركيب زهرة نبات اللوف" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l5-2", code: "٢-٥", name: "كيف نستخدم المجهر؟",
+              videos: [{ id: "foTwf2YKmes", title: "كيف نستخدم المجهر؟" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l5-3", code: "٣-٥", name: "التلقيح وكيف تنمو الثمار؟",
+              videos: [{ id: "BQCuAiZ7-h8", title: "التلقيح وكيف تنمو الثمار؟" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "sci5-c6", name: "نمو الإنسان والتكاثر",
+          lessons: [
+            {
+              id: "sci5-l6-1", code: "١-٦", name: "مراحل نمو الإنسان",
+              videos: [{ id: "T_01IEZa6K8", title: "مراحل نمو الإنسان" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l6-2", code: "٢-٦", name: "أوجه التشابه بين الآباء والأبناء",
+              videos: [{ id: "Y689omwUI9U", title: "أوجه التشابه بين الآباء والأبناء" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l6-3", code: "٣-٦", name: "شروط النمو الصحي",
+              videos: [{ id: "K-B3X0FX-4M", title: "شروط النمو الصحي" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "sci5-c7", name: "نمو الحيوانات وتكاثرها",
+          lessons: [
+            {
+              id: "sci5-l7-1", code: "١-٧", name: "حيوانات تلد صغارًا",
+              videos: [{ id: "XinRzGfPbTk", title: "حيوانات تلد صغارًا" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l7-2", code: "٢-٧", name: "حيوانات تضع البيض",
+              videos: [{ id: "Bw94qgDme3s", title: "حيوانات تضع البيض" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l7-3", code: "٣-٧", name: "مقارنة الحيوانات والحفاظ على النوع",
+              videos: [{ id: "yRUylp3t9ic", title: "مقارنة الحيوانات والحفاظ على النوع" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "sci5-c8", name: "تغيرات الطقس",
+          lessons: [
+            {
+              id: "sci5-l8-1", code: "١-٨", name: "السحب والطقس",
+              videos: [{ id: "JrXdYaPNPd0", title: "السحب والطقس" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l8-2", code: "٢-٨", name: "حركة السحب",
+              videos: [{ id: "Uj0mMQH6nRA", title: "حركة السحب" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l8-3", code: "٣-٨", name: "التنبؤ بالطقس",
+              videos: [{ id: "v5W0CfkbUgY", title: "التنبؤ بالطقس" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "sci5-c9", name: "دورة الماء",
+          lessons: [
+            {
+              id: "sci5-l9-1", code: "١-٩", name: "تبخّر الماء",
+              videos: [{ id: "DXgSr54D3Oo", title: "تبخّر الماء" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l9-2", code: "٢-٩", name: "بخار الماء في الهواء",
+              videos: [{ id: "OBrHkB4smcU", title: "بخار الماء في الهواء" }],
+              reviewOnly: true
+            },
+            {
+              id: "sci5-l9-3", code: "٣-٩", name: "إلى أين يذهب الماء؟",
+              videos: [{ id: "NI9SZY3dizY", title: "إلى أين يذهب الماء؟" }],
+              reviewOnly: true
+            }
+          ]
+        }
+      ]
+    },
   ],
 
   soon: [
-    { name: "علوم — الخامس الابتدائي", term: "الترم الأول" },
     { name: "رياضيات — الرابع والخامس والسادس", term: "الترم الأول" }
   ]
 };
