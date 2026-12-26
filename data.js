@@ -467,7 +467,7 @@ window.CONTENT = {
             },
             {
               id: "l7-2", code: "٢-٧", name: "الكائنات الحية والماء والهواء",
-              videos: []
+              videos: [{ id: "FgpPd5cHsDA", title: "الكائنات الحية والماء والهواء" }]
             }
           ]
         },
