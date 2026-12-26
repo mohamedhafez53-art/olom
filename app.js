@@ -442,7 +442,11 @@
       var st = Core.lessonState(prog, l, CONTENT);
       var numCls = st.done ? "ok" : "";
       var badge = st.hasExam
-        ? (st.official === null ? '<span class="badge">امتحان لسه</span>' : pctBadge(st.official))
+        ? (st.official === null
+            ? '<span class="badge">' + (st.quick ? "سؤال سريع" : "امتحان لسه") + '</span>'
+            : (st.quick
+                ? (st.official > 0 ? '<span class="badge ok">✓</span>' : '<span class="badge bad">✕</span>')
+                : pctBadge(st.official)))
         : (st.watched ? '<span class="badge ok">اتشاف</span>' : '<span class="badge">فيديو</span>');
       html += '<div class="item" data-go="/lesson/' + esc(l.id) + '">' +
         '<span class="num ' + numCls + '">' + (st.done ? "✓" : i + 1) + "</span>" +
@@ -499,21 +503,29 @@
     }
 
     if (st.hasExam) {
+      var isQuick = lesson.exam.questions.length === 1;
+      var quickOk = st.official !== null && st.official > 0;
       html += '<div class="card" style="margin-top:14px">' +
-        '<div class="row between"><div class="grow"><h3>امتحان الدرس</h3>' +
-        '<p class="sub" style="margin:0">' + plural(lesson.exam.questions.length, "سؤال واحد", "أسئلة", "سؤالًا") + " اختيار من متعدد · بيتصحح فورًا</p></div>" +
-        (st.official === null ? "" : pctBadge(st.official)) + "</div>";
+        '<div class="row between"><div class="grow"><h3>' + (isQuick ? "سؤال سريع" : "امتحان الدرس") + "</h3>" +
+        '<p class="sub" style="margin:0">' + (isQuick
+          ? "سؤال واحد · هتعرف صح ولا غلط مع الشرح، من غير نسبة"
+          : plural(lesson.exam.questions.length, "سؤال واحد", "أسئلة", "سؤالًا") + " اختيار من متعدد · بيتصحح فورًا") + "</p></div>" +
+        (st.official === null ? "" : (isQuick
+          ? (quickOk ? '<span class="badge ok">جاوبت صح ✓</span>' : '<span class="badge bad">جاوبت غلط ✕</span>')
+          : pctBadge(st.official))) + "</div>";
       if (st.official !== null) {
-        html += '<div class="note" style="margin-top:10px">الدرجة الرسمية: <b>' + st.official + "٪</b>" +
-          (st.best !== null && st.best !== st.official ? " · أحسن محاولة تدريب: " + st.best + "٪" : "") +
-          " · عدد المحاولات: " + st.attempts + "</div>";
+        html += isQuick
+          ? '<div class="note" style="margin-top:10px">' + (quickOk ? "إجابتك صح ✓ — اقرا الشرح تحت السؤال." : "إجابتك غلط ✕ — اقرا الشرح تحت السؤال وجرب تاني.") + "</div>"
+          : '<div class="note" style="margin-top:10px">الدرجة الرسمية: <b>' + st.official + "٪</b>" +
+            (st.best !== null && st.best !== st.official ? " · أحسن محاولة تدريب: " + st.best + "٪" : "") +
+            " · عدد المحاولات: " + st.attempts + "</div>";
       } else {
-        html += '<div class="note" style="margin-top:10px">الإجابة الصح ونقاط الضعف بتظهر بعد التسليم بس.</div>';
+        html += '<div class="note" style="margin-top:10px">' + (isQuick ? "جاوب وهتعرف صح ولا غلط فورًا." : "الإجابة الصح ونقاط الضعف بتظهر بعد التسليم بس.") + "</div>";
       }
       html += '<div class="btn-row">' +
         '<button class="btn ' + (st.official === null ? "accent" : "ghost") + '" type="button" data-go="/exam/' + esc(lesson.exam.id) + '">' +
-        (st.official === null ? "ابدأ الامتحان" : "إعادة تدريب") + "</button></div>" +
-        (st.official !== null && st.official < (P.passRate || 70) ? '<div class="note bad" style="margin-top:10px">درجتك أقل من ' + (P.passRate || 70) + "٪ — راجع الفيديو تاني وجرب إعادة التدريب، والدرجة الرسمية هتفضل أول محاولة." : "") +
+        (isQuick ? (st.official === null ? "ابدأ السؤال" : "جرّب السؤال تاني") : (st.official === null ? "ابدأ الامتحان" : "إعادة تدريب")) + "</button></div>" +
+        (!isQuick && st.official !== null && st.official < (P.passRate || 70) ? '<div class="note bad" style="margin-top:10px">درجتك أقل من ' + (P.passRate || 70) + "٪ — راجع الفيديو تاني وجرب إعادة التدريب، والدرجة الرسمية هتفضل أول محاولة." : "") +
         "</div>";
     }
 
@@ -635,12 +647,17 @@
     var isPractice = att.length > 0;
     var answers = new Array(lesson.exam.questions.length).fill(null);
 
+    var quickQ = lesson.exam.questions.length === 1;
     var html = '<div class="screen">' +
       '<a href="#/lesson/' + esc(lesson.id) + '" class="sub" style="display:inline-block;margin-bottom:6px">‹ ' + esc(lesson.name) + "</a>" +
-      "<h1>امتحان: " + esc(lesson.name) + "</h1>" +
-      (isPractice
-        ? '<div class="note gold">دي محاولة <b>تدريب</b>. درجتك الرسمية هي أول محاولة: <b>' + att[0].pct + "٪</b> — ومش هتتغير.</div>"
-        : '<div class="note">دي <b>المحاولة الرسمية</b> — الدرجة اللي هتتحسب في التقرير. جاوب كل الأسئلة بتركيز.</div>') +
+      "<h1>" + (quickQ ? "سؤال سريع: " : "امتحان: ") + esc(lesson.name) + "</h1>" +
+      (quickQ
+        ? (isPractice
+            ? '<div class="note gold">إعادة السؤال <b>تدريب</b> — نتيجتك الأولى محفوظة.</div>'
+            : '<div class="note">جاوب وهتعرف صح ولا غلط فورًا، مع الشرح.</div>')
+        : (isPractice
+            ? '<div class="note gold">دي محاولة <b>تدريب</b>. درجتك الرسمية هي أول محاولة: <b>' + att[0].pct + "٪</b> — ومش هتتغير.</div>"
+            : '<div class="note">دي <b>المحاولة الرسمية</b> — الدرجة اللي هتتحسب في التقرير. جاوب كل الأسئلة بتركيز.</div>')) +
       '<div id="qWrap">';
     lesson.exam.questions.forEach(function (q, i) {
       html += '<div class="q card tight" data-q="' + i + '">' +
@@ -652,8 +669,8 @@
       html += "</div>";
     });
     html += "</div>" +
-      '<div class="note" id="examHint">لسه جاوبت 0 من ' + lesson.exam.questions.length + "</div>" +
-      '<button class="btn accent" id="submitExam" type="button" disabled>سلّم الامتحان</button>' +
+      (quickQ ? "" : '<div class="note" id="examHint">لسه جاوبت 0 من ' + lesson.exam.questions.length + "</div>") +
+      '<button class="btn accent" id="submitExam" type="button" disabled>' + (quickQ ? "تحقق من الإجابة" : "سلّم الامتحان") + "</button>" +
       "</div>";
     app.innerHTML = html;
 
@@ -665,7 +682,8 @@
           b.classList.toggle("sel", b === btn);
         });
         var done = answers.filter(function (a) { return a !== null; }).length;
-        document.getElementById("examHint").textContent = "جاوبت " + done + " من " + answers.length;
+        var hint = document.getElementById("examHint");
+        if (hint) hint.textContent = "جاوبت " + done + " من " + answers.length;
         document.getElementById("submitExam").disabled = done !== answers.length;
       };
     });
@@ -691,21 +709,32 @@
     }
     var r = pendingResult;
     var lesson = findExam(examId);
+    var quick = lesson.exam.questions.length === 1;
     var pass = r.result.pct >= (P.passRate || 70);
-    var html = '<div class="screen">' +
-      '<div class="score-hero">' +
+    var html = '<div class="screen">';
+    if (quick) {
+      var ok = r.result.correct > 0;
+      html += '<div class="score-hero">' +
+        '<div class="big ' + (ok ? "ok" : "bad") + '">' + (ok ? "✓" : "✕") + "</div>" +
+        '<div class="lbl">' + (ok ? "إجابة صحيحة" : "إجابة غير صحيحة") + "</div>" +
+        '<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">' +
+        '<span class="badge">سؤال سريع</span>' + (r.wasPractice ? '<span class="badge">محاولة تدريب</span>' : "") + "</div>" +
+      "</div>";
+    } else {
+      html += '<div class="score-hero">' +
         '<div class="big ' + (pass ? "ok" : "bad") + '">' + r.result.pct + "٪</div>" +
         '<div class="lbl">' + r.result.correct + " صح من " + r.result.total + "</div>" +
         '<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">' + (pass ? '<span class="badge ok">عدّيت</span>' : '<span class="badge bad">محتاج مراجعة</span>') +
         (r.wasPractice ? '<span class="badge">محاولة تدريب</span>' : '<span class="badge gold">المحاولة الرسمية</span>') + "</div>" +
       "</div>";
-    if (r.wasPractice) {
-      html += '<div class="note">درجتك الرسمية فضلت <b>' + r.firstPct + "٪</b> (أول محاولة). دي محاولة تدريب.</div>";
-    } else {
-      html += '<div class="note gold">دي درجتك الرسمية في الدرس. أي إعادة بعد كده بتتحسب تدريب.</div>';
-    }
-    if (!pass) {
-      html += '<div class="note bad">الأقل من ' + (P.passRate || 70) + "٪ بيمنع فتح الفصل اللي بعده. راجع الفيديو واقرا الشرح تحت كل سؤال، وبعدها جرب تاني.</div>";
+      if (r.wasPractice) {
+        html += '<div class="note">درجتك الرسمية فضلت <b>' + r.firstPct + "٪</b> (أول محاولة). دي محاولة تدريب.</div>";
+      } else {
+        html += '<div class="note gold">دي درجتك الرسمية في الدرس. أي إعادة بعد كده بتتحسب تدريب.</div>';
+      }
+      if (!pass) {
+        html += '<div class="note bad">الأقل من ' + (P.passRate || 70) + "٪ بيمنع فتح الفصل اللي بعده. راجع الفيديو واقرا الشرح تحت كل سؤال، وبعدها جرب تاني.</div>";
+      }
     }
     html += "<h2>الإجابات الصح والشرح</h2>";
     lesson.exam.questions.forEach(function (q, i) {
@@ -772,12 +801,24 @@
       '<div class="row between"><span>دقايق مشاهدة</span><b>' + rep.week.minutes + "</b></div>" +
       '<div class="row between" style="margin-top:6px"><span>امتحانات اتسلّمت</span><b>' + rep.week.exams + "</b></div>" +
       '<div class="row between" style="margin-top:6px"><span>متوسط درجات الأسبوع</span><b>' + (rep.week.avg === null ? "—" : rep.week.avg + "٪") + "</b></div>";
+    var quickIds = {};
+    Core.allLessons(CONTENT).forEach(function (l) {
+      if (l.exam && l.exam.questions && l.exam.questions.length === 1) quickIds[l.exam.id] = true;
+    });
+    if (rep.week.quick && rep.week.quick.length) {
+      html += '<div class="sub" style="margin:10px 0 4px">أسئلة سريعة</div>';
+      rep.week.quick.forEach(function (q) {
+        html += '<div class="row between" style="font-size:13px;padding:4px 0;border-top:1px solid var(--line)">' +
+          "<span>" + esc(q.lesson) + "</span><span>" + (q.correct ? "جاوب صح ✓" : "جاوب غلط ✕") + "</span></div>";
+      });
+    }
     if (rep.week.attempts.length) {
       html += '<div class="sub" style="margin:10px 0 4px">آخر المحاولات</div>';
       rep.week.attempts.forEach(function (a) {
         var l = Core.findLesson(CONTENT, findLessonByExam(a.examId));
         html += '<div class="row between" style="font-size:13px;padding:4px 0;border-top:1px solid var(--line)">' +
-          "<span>" + esc(l ? l.name : "") + "</span><span>" + a.attempt.pct + "٪</span></div>";
+          "<span>" + esc(l ? l.name : "") + "</span><span>" +
+          (quickIds[a.examId] ? (a.attempt.correct > 0 ? "جاوب صح ✓" : "جاوب غلط ✕") : a.attempt.pct + "٪") + "</span></div>";
       });
     }
     html += "</div>";

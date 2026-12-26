@@ -126,18 +126,21 @@
     var watch = watchOf(progress, lesson.id);
     var watchedPct = watch.dur ? Math.min(100, Math.round((watch.sec / watch.dur) * 100)) : 0;
     var hasExam = !!(lesson.exam && lesson.exam.questions && lesson.exam.questions.length);
+    var quick = hasExam && lesson.exam.questions.length === 1;
     var official = hasExam ? officialPct(progress, lesson.exam.id) : null;
     var best = hasExam ? bestPct(progress, lesson.exam.id) : null;
     var attempts = hasExam ? attemptsOf(progress, lesson.exam.id).length : 0;
+    var passMark = pr.passRate || 70;
     return {
       watchedPct: watchedPct,
       watched: watchedPct >= goal,
       hasExam: hasExam,
+      quick: quick,
       official: official,
       best: best,
       attempts: attempts,
-      passed: hasExam ? (official !== null && official >= (pr.passRate || 70)) : watchedPct >= goal,
-      done: hasExam ? (official !== null && official >= (pr.passRate || 70)) : watchedPct >= goal
+      passed: quick ? attempts > 0 : (hasExam ? (official !== null && official >= passMark) : watchedPct >= goal),
+      done: quick ? attempts > 0 : (hasExam ? (official !== null && official >= passMark) : watchedPct >= goal)
     };
   }
 
@@ -149,7 +152,7 @@
     lessons.forEach(function (l) {
       var st = lessonState(progress, l, content);
       if (st.done) done++;
-      if (st.hasExam && st.official !== null) { examsCounted++; sum += st.official; }
+      if (st.hasExam && !st.quick && st.official !== null) { examsCounted++; sum += st.official; }
     });
     var avg = examsCounted ? Math.round(sum / examsCounted) : null;
     var unlocked = true;
@@ -157,7 +160,7 @@
       var prev = chapters[chapterIndex - 1];
       var prevLessons = prev.lessons || [];
       var prevExamined = prevLessons.filter(function (l) {
-        return l.exam && l.exam.questions && l.exam.questions.length;
+        return l.exam && l.exam.questions && l.exam.questions.length > 1;
       });
       if (prevExamined.length) {
         var prevSum = 0, prevN = 0;
@@ -192,7 +195,7 @@
     lessons.forEach(function (l) {
       var st = lessonState(progress, l, content);
       if (st.done) done++;
-      if (st.hasExam && st.official !== null) scores.push(st.official);
+      if (st.hasExam && !st.quick && st.official !== null) scores.push(st.official);
     });
     var avg = scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length) : null;
     return {
@@ -233,7 +236,7 @@
     var out = [];
     allLessons(content).forEach(function (l) {
       var st = lessonState(progress, l, content);
-      if (st.hasExam && st.official !== null && st.official < (content.platform.passRate || 70)) {
+      if (st.hasExam && !st.quick && st.official !== null && st.official < (content.platform.passRate || 70)) {
         var ch = findChapterOfLesson(content, l.id);
         out.push({ lesson: l, chapter: ch, pct: st.official, best: st.best });
       }
@@ -261,9 +264,18 @@
     var weak = weakLessons(progress, content);
     var ov = overall(progress, content);
     var weekAttempts = attemptsSince(progress, week);
-    var weekAvg = weekAttempts.length
-      ? Math.round(weekAttempts.reduce(function (a, x) { return a + x.attempt.pct; }, 0) / weekAttempts.length)
+    var quickIds = {};
+    allLessons(content).forEach(function (l) {
+      if (l.exam && l.exam.questions && l.exam.questions.length === 1) quickIds[l.exam.id] = l;
+    });
+    var graded = weekAttempts.filter(function (x) { return !quickIds[x.examId]; });
+    var weekAvg = graded.length
+      ? Math.round(graded.reduce(function (a, x) { return a + x.attempt.pct; }, 0) / graded.length)
       : null;
+    var quickResults = weekAttempts.filter(function (x) { return !!quickIds[x.examId]; }).map(function (x) {
+      var l = quickIds[x.examId];
+      return { lesson: l.name, correct: x.attempt.correct > 0, at: x.attempt.at };
+    });
 
     var recs = [];
     weak.slice(0, 3).forEach(function (w) {
@@ -293,7 +305,8 @@
       watchMinutes: watchMinutes(progress),
       week: {
         minutes: watchMinutesSince(progress, week),
-        exams: weekAttempts.length,
+        exams: graded.length,
+        quick: quickResults,
         avg: weekAvg,
         attempts: weekAttempts.slice(0, 8)
       },
