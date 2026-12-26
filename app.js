@@ -641,6 +641,19 @@
     return out;
   }
 
+  function shuffleOrder(options, seedStr) {
+    var pinned = [], free = [];
+    options.forEach(function (o, i) {
+      if (/كل ما سبق|جميع ما سبق|لا شيء مما سبق|لا شىء مما سبق/.test(String(o))) pinned.push(i);
+      else free.push(i);
+    });
+    var h = 2166136261;
+    for (var k = 0; k < seedStr.length; k++) { h ^= seedStr.charCodeAt(k); h = Math.imul(h, 16777619) >>> 0; }
+    function rnd() { h ^= h << 13; h >>>= 0; h ^= h >>> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; }
+    for (var i = free.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = free[i]; free[i] = free[j]; free[j] = t; }
+    return free.concat(pinned);
+  }
+
   function renderExam(examId) {
     var lesson = findExam(examId);
     if (!lesson) return go("/chapters");
@@ -648,6 +661,8 @@
     var att = Core.attemptsOf(prog, examId);
     var isPractice = att.length > 0;
     var answers = new Array(lesson.exam.questions.length).fill(null);
+    var seedBase = (state.session || "") + "|" + examId + "|" + att.length;
+    var perms = lesson.exam.questions.map(function (q, qi) { return shuffleOrder(q.o, seedBase + "|" + qi); });
 
     var quickQ = lesson.exam.questions.length === 1;
     var html = '<div class="screen">' +
@@ -664,9 +679,9 @@
     lesson.exam.questions.forEach(function (q, i) {
       html += '<div class="q card tight" data-q="' + i + '">' +
         '<div class="qtext"><span class="qnum">' + (i + 1) + "</span>" + esc(q.q) + "</div>";
-      q.o.forEach(function (opt, oi) {
+      perms[i].forEach(function (oi, di) {
         html += '<button class="opt" type="button" data-q="' + i + '" data-o="' + oi + '">' +
-          '<span class="mark">' + ["أ", "ب", "ج", "د"][oi] + "</span><span>" + esc(opt) + "</span></button>";
+          '<span class="mark">' + ["أ", "ب", "ج", "د"][di] + "</span><span>" + esc(q.o[oi]) + "</span></button>";
       });
       html += "</div>";
     });
