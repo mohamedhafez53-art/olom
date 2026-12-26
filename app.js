@@ -265,7 +265,9 @@
     tabbar.hidden = true;
     var codeNote = pendingServerCode
       ? '<div class="note gold"><b>نسخة تجريبية:</b> مفيش رسايل SMS متوصلة لسه، فالكود بيظهر هنا. الكود: <b style="letter-spacing:2px">' + pendingServerCode + "</b></div>"
-      : '<div class="note"><b>اتأكد من موبايلك:</b> الكود بيوصلك في رسالة على الرقم اللي فوق.</div>';
+      : (pendingCode && !serverMode()
+          ? '<div class="note gold"><b>وضع الاختبار المحلي:</b> مفيش سيرفر، فالكود بيظهر هنا. الكود: <b style="letter-spacing:2px">' + pendingCode + "</b></div>"
+          : '<div class="note"><b>اتأكد من موبايلك:</b> الكود بيوصلك في رسالة على الرقم اللي فوق.</div>');
     app.innerHTML =
       '<div class="auth-wrap screen">' +
         '<h1>تأكيد موبايل الطالب</h1>' +
