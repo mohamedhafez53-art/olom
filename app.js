@@ -475,6 +475,9 @@
       '<a href="#/chapter/' + esc(ch.id) + '" class="sub" style="display:inline-block;margin-bottom:6px">‹ ' + esc(ch.name) + "</a>" +
       "<h1>" + esc(lesson.name) + "</h1>" +
       '<p class="sub">' + lessonLabel(lesson) + " · " + plural(vids.length, "فيديو واحد", "فيديوهات", "فيديو") + "</p>";
+    if (lesson.reviewOnly) {
+      html += '<div class="note" style="margin-bottom:10px">درس مراجعة — فيديو فقط، من غير امتحان.</div>';
+    }
 
     if (first) {
       html += '<div class="player"><div id="ytHost"></div></div>' +
