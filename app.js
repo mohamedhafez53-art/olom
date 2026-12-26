@@ -88,7 +88,7 @@
     return '<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">' + esc(v) + "</span>";
   }
   function pctBadge(p) {
-    if (p === null || p === undefined) return '<span class="badge">لسه</span>';
+    if (p === null || p === undefined) return '<span class="badge">لم يبدأ</span>';
     var cls = p >= (P.passRate || 70) ? "ok" : (p >= 50 ? "warn" : "bad");
     return '<span class="badge ' + cls + '">' + p + "٪</span>";
   }
@@ -184,7 +184,7 @@
           Cloud.login(phone, pin).then(function (res) {
             if (!res || res.error || !res.token) {
               var code = (res && res.data && res.data.error) || "";
-              if (code === "not_registered") return showErr("lgErr", "الرقم ده مش مسجل. اضغط «طالب جديد».");
+              if (code === "not_registered") return showErr("lgErr", "هذا الرقم غير مسجل. اضغط «طالب جديد».");
               return showErr("lgErr", "الرقم السري غلط.");
             }
             var stu = res.student || {};
@@ -201,7 +201,7 @@
           return;
         }
         var st = state.students[phone];
-        if (!st) return showErr("lgErr", "الرقم ده مش مسجل. اضغط «طالب جديد».");
+        if (!st) return showErr("lgErr", "هذا الرقم غير مسجل. اضغط «طالب جديد».");
         if (st.pinHash !== Core.hash(pin)) return showErr("lgErr", "الرقم السري غلط.");
         state.session = phone; save();
         scopeGrade(state.students[phone].gradeId);
@@ -215,11 +215,11 @@
         var gradeId = document.getElementById("rgGrade").value;
         var pin = document.getElementById("rgPin").value.trim();
         if (name.length < 3) return showErr("rgErr", "اكتب اسم الطالب كامل.");
-        if (!Core.isValidMobile(phone)) return showErr("rgErr", "رقم موبايل الطالب مش صح (11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015).");
+        if (!Core.isValidMobile(phone)) return showErr("rgErr", "رقم الهاتف غير صحيح (١١ رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015).");
         if (!Core.isValidMobile(parent)) return showErr("rgErr", "رقم ولي الأمر مطلوب ويكون موبايل صحيح.");
         if (parent === phone) return showErr("rgErr", "رقم ولي الأمر لازم يكون مختلف عن رقم الطالب.");
         if (!/^\d{4,6}$/.test(pin)) return showErr("rgErr", "الرقم السري 4 لـ 6 أرقام.");
-        if (state.students[phone]) return showErr("rgErr", "الرقم ده مسجل قبل كده — ادخل بيه من صفحة الدخول.");
+        if (state.students[phone]) return showErr("rgErr", "هذا الرقم مسجل بالفعل — ادخل به من صفحة الدخول.");
         var btn = document.getElementById("rgBtn");
         pendingSignup = { name: name, phone: phone, parentPhone: parent, gradeId: gradeId, pinHash: Core.hash(pin), pin: pin };
         if (serverMode()) {
@@ -228,8 +228,8 @@
             btn.disabled = false;
             if (!res || res.error) {
               var code = (res && res.data && res.data.error) || "";
-              if (code === "already_registered") return showErr("rgErr", "الرقم ده مسجل قبل كده — ادخل بيه من صفحة الدخول.");
-              return showErr("rgErr", "مش قادر أسجّل دلوقتي — اتأكد من النت وجرب تاني.");
+              if (code === "already_registered") return showErr("rgErr", "هذا الرقم مسجل بالفعل — ادخل به من صفحة الدخول.");
+              return showErr("rgErr", "تعذر التسجيل الآن — تحقق من الاتصال وحاول مرة أخرى.");
             }
             pendingServerCode = res.code || null;
             renderVerify();
@@ -264,10 +264,10 @@
   function renderVerify() {
     tabbar.hidden = true;
     var codeNote = pendingServerCode
-      ? '<div class="note gold"><b>نسخة تجريبية:</b> مفيش رسايل SMS متوصلة لسه، فالكود بيظهر هنا. الكود: <b style="letter-spacing:2px">' + pendingServerCode + "</b></div>"
+      ? '<div class="note gold"><b>نسخة تجريبية:</b> خدمة الرسائل غير موصولة بعد، لذلك يظهر الكود هنا. الكود: <b style="letter-spacing:2px">' + pendingServerCode + "</b></div>"
       : (pendingCode && !serverMode()
           ? '<div class="note gold"><b>وضع الاختبار المحلي:</b> مفيش سيرفر، فالكود بيظهر هنا. الكود: <b style="letter-spacing:2px">' + pendingCode + "</b></div>"
-          : '<div class="note"><b>اتأكد من موبايلك:</b> الكود بيوصلك في رسالة على الرقم اللي فوق.</div>');
+          : '<div class="note"><b>تحقق من هاتفك:</b> يصل الكود في رسالة إلى الرقم أعلاه.</div>');
     app.innerHTML =
       '<div class="auth-wrap screen">' +
         '<h1>تأكيد موبايل الطالب</h1>' +
@@ -282,7 +282,7 @@
             '<button class="btn ghost sm" id="vBack" type="button">تعديل البيانات</button>' +
           "</div>" +
         "</div>" +
-        '<p class="foot">لما نوصّل خدمة الرسايل، الكود هيوصل على الموبايل ومش هيظهر على الشاشة.</p>' +
+        '<p class="foot">عند توصيل خدمة الرسائل سيصل الكود على الهاتف ولن يظهر على الشاشة.</p>' +
       "</div>";
     document.getElementById("vBtn").onclick = function () {
       var v = document.getElementById("vCode").value.trim();
@@ -295,8 +295,8 @@
           if (!res || res.error || !res.token) {
             var code = (res && res.data && res.data.error) || "";
             if (code === "bad_code") return showErr("vErr", "الكود غلط، جرب تاني.");
-            if (code === "code_expired") return showErr("vErr", "الكود انتهت صلاحيته — اضغط «كود جديد».");
-            return showErr("vErr", "مش قادر أأكد الموبايل دلوقتي — جرب تاني.");
+            if (code === "code_expired") return showErr("vErr", "انتهت صلاحية الكود — اضغط «كود جديد».");
+            return showErr("vErr", "تعذر تأكيد الهاتف الآن — حاول مرة أخرى.");
           }
           finishSignup(s);
         });
@@ -309,7 +309,7 @@
       if (serverMode()) {
         var s2 = pendingSignup;
         Cloud.register({ name: s2.name, phone: s2.phone, parentPhone: s2.parentPhone, gradeId: s2.gradeId, pin: s2.pin }).then(function (res) {
-          if (!res || res.error) return showErr("vErr", "مش قادر أبعت كود جديد دلوقتي — جرب تاني.");
+          if (!res || res.error) return showErr("vErr", "تعذر إرسال كود جديد الآن — حاول مرة أخرى.");
           pendingServerCode = res.code || null;
           renderVerify();
           toast("بعتنالك كود جديد", "ok");
@@ -350,12 +350,12 @@
         "</div>" +
         '<h3 style="font-size:17px">' + esc(next.lesson.name) + "</h3>" +
         '<p class="sub" style="margin-bottom:12px">' +
-          (next.state.watchedPct ? "شوفت " + next.state.watchedPct + "٪ من الفيديو" : "الفيديو لسه ما اتفتحش") +
+          (next.state.watchedPct ? "شاهدت " + next.state.watchedPct + "٪ من الفيديو" : "لم يُفتح الفيديو بعد") +
         "</p>" +
         '<button class="btn accent" type="button" data-go="/lesson/' + esc(next.lesson.id) + '">افتح الدرس</button>' +
       "</div>";
     } else {
-      html += '<div class="note ok" style="margin-top:14px">خلّصت كل الدروس المتاحة في الترم الأول. تمام كده 👏</div>';
+      html += '<div class="note ok" style="margin-top:14px">أتممت كل الدروس المتاحة في الفصل الدراسي الأول. أحسنت 👏</div>';
     }
 
     if (weak.length) {
@@ -393,11 +393,11 @@
     var numCls = locked ? "" : (c.avg !== null && c.avg >= (P.passRate || 70) ? "ok" : "gold");
     var status = locked
       ? '<span class="badge">مقفول</span>'
-      : (c.avg === null ? '<span class="badge">لسه ما بدأتش</span>' : pctBadge(c.avg));
+      : (c.avg === null ? '<span class="badge">لم يبدأ بعد</span>' : pctBadge(c.avg));
     return '<div class="item ' + (locked ? "locked" : "") + '" data-go="' + (locked ? "" : "/chapter/" + esc(c.id)) + '">' +
       '<span class="num ' + numCls + '">' + (i + 1) + "</span>" +
       '<div class="grow"><div class="t">' + esc(c.name) + "</div>" +
-      '<div class="m">' + c.done + " من " + c.total + " دروس" + (locked ? " — يفتح بعد الفصل اللي قبله" : "") + "</div></div>" +
+      '<div class="m">' + c.done + " من " + c.total + " دروس" + (locked ? " — يُفتح بعد الفصل السابق" : "") + "</div></div>" +
       '<div class="row" style="gap:8px">' + status + '<span class="go">›</span></div></div>';
   }
 
@@ -407,7 +407,7 @@
     var chs = Core.chaptersState(prog, CONTENT);
     var html = '<div class="screen"><h1>الفصول</h1>' +
       '<p class="sub">' + esc(P.name) + " — " + esc(CONTENT.grades[0].name) + " " + esc(CONTENT.grades[0].term) + "</p>" +
-      '<div class="note">الفصل بيفتح لما تجيب <b>' + (P.passRate || 70) + "٪</b> أو أكتر في امتحانات الفصل اللي قبله. الدرجة الرسمية هي أول محاولة، والإعادة تدريب مش بتغيّرها.</div>" +
+      '<div class="note">يُفتح الفصل عند الحصول على <b>' + (P.passRate || 70) + "٪</b> أو أكثر في امتحانات الفصل السابق. الدرجة الرسمية هي المحاولة الأولى، والإعادة تدريب لا تغيّرها.</div>" +
       '<div class="list">';
     chs.forEach(function (c, i) {
       if (!c.unlocked) {
@@ -445,7 +445,7 @@
       var numCls = st.done ? "ok" : "";
       var badge = st.hasExam
         ? (st.official === null
-            ? '<span class="badge">' + (st.quick ? "سؤال سريع" : "امتحان لسه") + '</span>'
+            ? '<span class="badge">' + (st.quick ? "سؤال سريع" : "امتحان لم يبدأ") + '</span>'
             : (st.quick
                 ? (st.official > 0 ? '<span class="badge ok">✓</span>' : '<span class="badge bad">✕</span>')
                 : pctBadge(st.official)))
@@ -459,7 +459,7 @@
     });
     html += "</div>";
     if (idx + 1 < chs.length) {
-      html += '<div class="note" style="margin-top:14px">الفصل اللي بعده: <b>' + esc(chs[idx + 1].name) + "</b> — " +
+      html += '<div class="note" style="margin-top:14px">الفصل التالي: <b>' + esc(chs[idx + 1].name) + "</b> — " +
         (chs[idx + 1].unlocked ? "مفتوح" : "بيتفتح بعد ما تجيب " + (P.passRate || 70) + "٪ في امتحانات الفصل ده") + "</div>";
     }
     html += "</div>";
@@ -501,7 +501,7 @@
         html += "</div>";
       }
     } else {
-      html += '<div class="note">الفيديو لسه ما اتنشرش على القناة. الامتحان متاح.</div>';
+      html += '<div class="note">لم يُنشر الفيديو على القناة بعد. الامتحان متاح.</div>';
     }
 
     if (st.hasExam) {
@@ -510,10 +510,10 @@
       html += '<div class="card" style="margin-top:14px">' +
         '<div class="row between"><div class="grow"><h3>' + (isQuick ? "سؤال سريع" : "امتحان الدرس") + "</h3>" +
         '<p class="sub" style="margin:0">' + (isQuick
-          ? "سؤال واحد · هتعرف صح ولا غلط مع الشرح، من غير نسبة"
+          ? "سؤال واحد · تعرف الصواب والخطأ مع الشرح، دون نسبة"
           : plural(lesson.exam.questions.length, "سؤال واحد", "أسئلة", "سؤالًا") + " اختيار من متعدد · بيتصحح فورًا") + "</p></div>" +
         (st.official === null ? "" : (isQuick
-          ? (quickOk ? '<span class="badge ok">جاوبت صح ✓</span>' : '<span class="badge bad">جاوبت غلط ✕</span>')
+          ? (quickOk ? '<span class="badge ok">أجبت صحيحًا ✓</span>' : '<span class="badge bad">أجبت خطأً ✕</span>')
           : pctBadge(st.official))) + "</div>";
       if (st.official !== null) {
         html += isQuick
@@ -522,12 +522,12 @@
             (st.best !== null && st.best !== st.official ? " · أحسن محاولة تدريب: " + st.best + "٪" : "") +
             " · عدد المحاولات: " + st.attempts + "</div>";
       } else {
-        html += '<div class="note" style="margin-top:10px">' + (isQuick ? "جاوب وهتعرف صح ولا غلط فورًا." : "الإجابة الصح ونقاط الضعف بتظهر بعد التسليم بس.") + "</div>";
+        html += '<div class="note" style="margin-top:10px">' + (isQuick ? "أجب لتعرف الصواب والخطأ فورًا." : "الإجابة الصح ونقاط الضعف بتظهر بعد التسليم بس.") + "</div>";
       }
       html += '<div class="btn-row">' +
         '<button class="btn ' + (st.official === null ? "accent" : "ghost") + '" type="button" data-go="/exam/' + esc(lesson.exam.id) + '">' +
         (isQuick ? (st.official === null ? "ابدأ السؤال" : "جرّب السؤال تاني") : (st.official === null ? "ابدأ الامتحان" : "إعادة تدريب")) + "</button></div>" +
-        (!isQuick && st.official !== null && st.official < (P.passRate || 70) ? '<div class="note bad" style="margin-top:10px">درجتك أقل من ' + (P.passRate || 70) + "٪ — راجع الفيديو تاني وجرب إعادة التدريب، والدرجة الرسمية هتفضل أول محاولة." : "") +
+        (!isQuick && st.official !== null && st.official < (P.passRate || 70) ? '<div class="note bad" style="margin-top:10px">درجتك أقل من ' + (P.passRate || 70) + "٪ — راجع الفيديو مرة أخرى وجرّب إعادة التدريب، وستبقى الدرجة الرسمية هي المحاولة الأولى." : "") +
         "</div>";
     }
 
@@ -674,10 +674,10 @@
       (quickQ
         ? (isPractice
             ? '<div class="note gold">إعادة السؤال <b>تدريب</b> — نتيجتك الأولى محفوظة.</div>'
-            : '<div class="note">جاوب وهتعرف صح ولا غلط فورًا، مع الشرح.</div>')
+            : '<div class="note">أجب لتعرف الصواب والخطأ فورًا، مع الشرح.</div>')
         : (isPractice
-            ? '<div class="note gold">دي محاولة <b>تدريب</b>. درجتك الرسمية هي أول محاولة: <b>' + att[0].pct + "٪</b> — ومش هتتغير.</div>"
-            : '<div class="note">دي <b>المحاولة الرسمية</b> — الدرجة اللي هتتحسب في التقرير. جاوب كل الأسئلة بتركيز.</div>')) +
+            ? '<div class="note gold">هذه محاولة <b>تدريب</b>. درجتك الرسمية هي المحاولة الأولى: <b>' + att[0].pct + "٪</b> — ولن تتغير.</div>"
+            : '<div class="note">هذه هي <b>المحاولة الرسمية</b> — الدرجة التي تُحتسب في التقرير. أجب عن جميع الأسئلة بتركيز.</div>')) +
       '<div id="qWrap">';
     lesson.exam.questions.forEach(function (q, i) {
       html += '<div class="q card tight" data-q="' + i + '">' +
@@ -689,7 +689,7 @@
       html += "</div>";
     });
     html += "</div>" +
-      (quickQ ? "" : '<div class="note" id="examHint">لسه جاوبت 0 من ' + lesson.exam.questions.length + "</div>") +
+      (quickQ ? "" : '<div class="note" id="examHint">أجبت 0 من ' + lesson.exam.questions.length + "</div>") +
       '<button class="btn accent" id="submitExam" type="button" disabled>' + (quickQ ? "تحقق من الإجابة" : "سلّم الامتحان") + "</button>" +
       "</div>";
     app.innerHTML = html;
@@ -703,7 +703,7 @@
         });
         var done = answers.filter(function (a) { return a !== null; }).length;
         var hint = document.getElementById("examHint");
-        if (hint) hint.textContent = "جاوبت " + done + " من " + answers.length;
+        if (hint) hint.textContent = "أجبت " + done + " من " + answers.length;
         document.getElementById("submitExam").disabled = done !== answers.length;
       };
     });
@@ -748,12 +748,12 @@
         (r.wasPractice ? '<span class="badge">محاولة تدريب</span>' : '<span class="badge gold">المحاولة الرسمية</span>') + "</div>" +
       "</div>";
       if (r.wasPractice) {
-        html += '<div class="note">درجتك الرسمية فضلت <b>' + r.firstPct + "٪</b> (أول محاولة). دي محاولة تدريب.</div>";
+        html += '<div class="note">درجتك الرسمية فضلت <b>' + r.firstPct + "٪</b> (المحاولة الأولى). هذه محاولة تدريب.</div>";
       } else {
-        html += '<div class="note gold">دي درجتك الرسمية في الدرس. أي إعادة بعد كده بتتحسب تدريب.</div>';
+        html += '<div class="note gold">هذه درجتك الرسمية في الدرس. أي إعادة بعد ذلك تُحتسب تدريبًا.</div>';
       }
       if (!pass) {
-        html += '<div class="note bad">الأقل من ' + (P.passRate || 70) + "٪ بيمنع فتح الفصل اللي بعده. راجع الفيديو واقرا الشرح تحت كل سؤال، وبعدها جرب تاني.</div>";
+        html += '<div class="note bad">الأقل من ' + (P.passRate || 70) + "٪ تمنع فتح الفصل التالي. راجع الفيديو واقرأ الشرح تحت كل سؤال، ثم حاول مرة أخرى.</div>";
       }
     }
     html += "<h2>الإجابات الصح والشرح</h2>";
@@ -829,7 +829,7 @@
       html += '<div class="sub" style="margin:10px 0 4px">أسئلة سريعة</div>';
       rep.week.quick.forEach(function (q) {
         html += '<div class="row between" style="font-size:13px;padding:4px 0;border-top:1px solid var(--line)">' +
-          "<span>" + esc(q.lesson) + "</span><span>" + (q.correct ? "جاوب صح ✓" : "جاوب غلط ✕") + "</span></div>";
+          "<span>" + esc(q.lesson) + "</span><span>" + (q.correct ? "أجبت صحيحًا ✓" : "أجبت خطأً ✕") + "</span></div>";
       });
     }
     if (rep.week.attempts.length) {
@@ -838,7 +838,7 @@
         var l = Core.findLesson(CONTENT, findLessonByExam(a.examId));
         html += '<div class="row between" style="font-size:13px;padding:4px 0;border-top:1px solid var(--line)">' +
           "<span>" + esc(l ? l.name : "") + "</span><span>" +
-          (quickIds[a.examId] ? (a.attempt.correct > 0 ? "جاوب صح ✓" : "جاوب غلط ✕") : a.attempt.pct + "٪") + "</span></div>";
+          (quickIds[a.examId] ? (a.attempt.correct > 0 ? "أجبت صحيحًا ✓" : "أجبت خطأً ✕") : a.attempt.pct + "٪") + "</span></div>";
       });
     }
     html += "</div>";
@@ -895,7 +895,7 @@
     bindGo();
     document.getElementById("logoutBtn").onclick = function () { state.session = null; save(); unscopeGrade(); go("/login"); };
     document.getElementById("resetBtn").onclick = function () {
-      if (!confirm("هتمسح كل درجاتك ومشاهدتك على الجهاز ده. متأكد؟")) return;
+      if (!confirm("سيتم حذف كل درجاتك ومشاهدتك على هذا الجهاز. هل أنت متأكد؟")) return;
       state.progress[state.session] = Core.emptyProgress();
       save(); toast("تم التصفير", "ok"); go("/home");
     };
@@ -912,9 +912,9 @@
     var html = '<div class="screen">' +
       '<a href="#/account" class="sub" style="display:inline-block;margin-bottom:6px">‹ حسابي</a>' +
       "<h1>لوحة الأستاذ</h1>" +
-      '<div class="note">الطلاب اللي سجلوا على الجهاز ده بس. عشان تشوف طلاب كل الأجهزة محتاجين سيرفر — ده مش موجود في النسخة التجريبية.</div>' +
+      '<div class="note">يظهر الطلاب المسجلون على هذا الجهاز فقط. لعرض طلاب جميع الأجهزة يلزم خادم، وهو غير متوفر في النسخة التجريبية.</div>' +
       '<h2>الطلاب (' + rows.length + ")</h2><div class=\"list\">";
-    if (!rows.length) html += '<div class="note">مفيش طلاب مسجلين لسه.</div>';
+    if (!rows.length) html += '<div class="note">لا يوجد طلاب مسجلون بعد.</div>';
     rows.forEach(function (r) {
       html += '<div class="item"><span class="num">' + esc(r.s.name.charAt(0)) + "</span>" +
         '<div class="grow"><div class="t">' + esc(r.s.name) + "</div>" +
@@ -980,12 +980,12 @@
           }
           showParsed(qs, out);
         }).catch(function () {
-          out.innerHTML = '<div class="note bad">الملف مش مقروء كـ PDF نصي (ممكن يكون صورة).</div>';
+          out.innerHTML = '<div class="note bad">الملف غير مقروء كـ PDF نصي (قد يكون صورة).</div>';
         });
       };
       fr.readAsArrayBuffer(file);
     }).catch(function () {
-      out.innerHTML = '<div class="note bad">مكتبة قراءة PDF مش متاحة دلوقتي (محتاجة إنترنت أول مرة).</div>';
+      out.innerHTML = '<div class="note bad">مكتبة قراءة PDF غير متاحة الآن (تحتاج اتصالًا أول مرة).</div>';
     });
   }
 
