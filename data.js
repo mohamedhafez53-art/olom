@@ -244,7 +244,7 @@ window.CONTENT = {
           name: "انتقال الماء في النبات",
           lessons: [
             {
-              id: "l6-1", code: "١-٦", name: "النتح",
+              id: "l6-1", code: "١-٦", name: "النتح — النبات يخرج بخار الماء",
               videos: [{ id: "cOI3rno1zVk", title: "النتح" }],
               exam: { id: "e6-1", questions: [
                 { q: "النتح هو ...",
