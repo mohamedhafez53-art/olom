@@ -258,7 +258,7 @@ window.CONTENT = {
               ]}
             },
             {
-              id: "l6-2", code: "٢-٦", name: "مسار الماء",
+              id: "l6-2", code: "٢-٦", name: "النتح — مسار الماء",
               videos: [{ id: "nmmlwBsjGB4", title: "مسار الماء" }],
               exam: { id: "e6-2", questions: [
                 { q: "الماء بيتنقل جوه النبات بالترتيب ...",
