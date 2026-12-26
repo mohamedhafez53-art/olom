@@ -5,9 +5,24 @@
   var CONTENT = window.CONTENT;
   var Core = window.Core;
   var P = CONTENT.platform;
+  /* تصفية المحتوى على صف الطالب: لينك الصف ?grade=... أو صف الحساب المسجل */
+  var ALL_GRADES = (CONTENT.grades || []).slice();
+  function scopeGrade(gid) {
+    if (!gid) return;
+    var hit = ALL_GRADES.filter(function (g) { return g.id === gid; });
+    if (hit.length) CONTENT.grades = hit;
+  }
+  function unscopeGrade() { CONTENT.grades = ALL_GRADES.slice(); }
   var app = document.getElementById("app");
   var tabbar = document.getElementById("tabbar");
   var state = loadState();
+  (function bootGrade() {
+    var m = location.search.match(/[?&]grade=([^&]+)/);
+    if (m) { scopeGrade(decodeURIComponent(m[1])); return; }
+    if (state.session && state.students[state.session] && state.students[state.session].gradeId) {
+      scopeGrade(state.students[state.session].gradeId);
+    }
+  })();
   var pendingResult = null;   // نتيجة امتحان لسه متسلّمة
   var pendingCode = null;     // كود التأكيد (نسخة تجريبية)
   var pendingServerCode = null; // كود التأكيد اللي جاي من السيرفر (وضع تجريبي)
@@ -180,6 +195,7 @@
             };
             state.progress[phone] = state.progress[phone] || Core.emptyProgress();
             state.session = phone; save();
+            scopeGrade(state.students[phone].gradeId);
             go("/home");
           });
           return;
@@ -188,6 +204,7 @@
         if (!st) return showErr("lgErr", "الرقم ده مش مسجل. اضغط «طالب جديد».");
         if (st.pinHash !== Core.hash(pin)) return showErr("lgErr", "الرقم السري غلط.");
         state.session = phone; save();
+        scopeGrade(state.students[phone].gradeId);
         go("/home");
       };
     } else {
@@ -812,7 +829,7 @@
       '<p class="foot">' + esc(P.version) + (serverMode() ? " · حسابك محفوظ على السيرفر" : " · البيانات على جهازك بس") + "</p></div>";
     app.innerHTML = html;
     bindGo();
-    document.getElementById("logoutBtn").onclick = function () { state.session = null; save(); go("/login"); };
+    document.getElementById("logoutBtn").onclick = function () { state.session = null; save(); unscopeGrade(); go("/login"); };
     document.getElementById("resetBtn").onclick = function () {
       if (!confirm("هتمسح كل درجاتك ومشاهدتك على الجهاز ده. متأكد؟")) return;
       state.progress[state.session] = Core.emptyProgress();
