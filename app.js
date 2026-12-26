@@ -480,7 +480,7 @@
     var html = '<div class="screen">' +
       '<a href="#/chapter/' + esc(ch.id) + '" class="sub" style="display:inline-block;margin-bottom:6px">‹ ' + esc(ch.name) + "</a>" +
       "<h1>" + esc(lesson.name) + "</h1>" +
-      '<p class="sub">' + lessonLabel(lesson) + " · " + plural(vids.length, "فيديو واحد", "فيديوهات", "فيديو") + "</p>";
+      '<p class="sub">' + lessonLabel(lesson) + (vids.length ? " · " + plural(vids.length, "فيديو واحد", "فيديوهات", "فيديو") : "") + "</p>";
     if (lesson.reviewOnly) {
       html += '<div class="note" style="margin-bottom:10px">درس مراجعة — فيديو فقط، من غير امتحان.</div>';
     }
@@ -501,7 +501,7 @@
         html += "</div>";
       }
     } else {
-      html += '<div class="note">لم يُنشر الفيديو على القناة بعد. الامتحان متاح.</div>';
+      html += '<div class="note">لم يُنشر الفيديو على القناة بعد.' + (st.hasExam ? " الامتحان متاح." : "") + "</div>";
     }
 
     if (st.hasExam) {
