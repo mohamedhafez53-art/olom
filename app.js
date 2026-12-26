@@ -662,7 +662,10 @@
     var isPractice = att.length > 0;
     var answers = new Array(lesson.exam.questions.length).fill(null);
     var seedBase = (state.session || "") + "|" + examId + "|" + att.length;
-    var perms = lesson.exam.questions.map(function (q, qi) { return shuffleOrder(q.o, seedBase + "|" + qi); });
+    var perms = lesson.exam.questions.map(function (q, qi) {
+      if (q.noShuffle) return q.o.map(function (_, k) { return k; });
+      return shuffleOrder(q.o, seedBase + "|" + qi);
+    });
 
     var quickQ = lesson.exam.questions.length === 1;
     var html = '<div class="screen">' +
@@ -1098,9 +1101,15 @@
 
   try {
     var bb = document.getElementById("betaBar");
-    if (bb) bb.textContent = serverMode()
-      ? "نسخة تجريبية — حسابك محفوظ على السيرفر، والكود بيظهر على الشاشة لحد ما نوصّل SMS"
-      : "نسخة تجريبية — بياناتك على جهازك، ولسه مفيش SMS ولا سيرفر";
+    if (bb) {
+      if (serverMode()) {
+        bb.hidden = true;
+        bb.textContent = "";
+      } else {
+        bb.hidden = false;
+        bb.textContent = "وضع الاختبار المحلي — البيانات على جهازك فقط، بلا سيرفر ولا رسائل";
+      }
+    }
   } catch (e) {}
 
   window.addEventListener("hashchange", route);
