@@ -1,5 +1,5 @@
 /* كاش بسيط: الملفات الأساسية بتتخزن أول مرة وبعدها بتفتح من غير نت */
-var CACHE = "olom-v20";
+var CACHE = "olom-v21";
 var SHELL = ["./", "./index.html", "./app.css?v=18", "./app.js?v=18", "./core.js?v=18", "./data.js?v=18", "./cloud.js?v=18", "./config.js?v=18", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
