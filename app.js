@@ -481,7 +481,7 @@
       '<a href="#/chapter/' + esc(ch.id) + '" class="sub" style="display:inline-block;margin-bottom:6px">‹ ' + esc(ch.name) + "</a>" +
       "<h1>" + esc(lesson.name) + "</h1>" +
       '<p class="sub">' + lessonLabel(lesson) + (vids.length ? " · " + plural(vids.length, "فيديو واحد", "فيديوهات", "فيديو") : "") + "</p>";
-    if (lesson.reviewOnly) {
+    if (lesson.reviewOnly && !st.hasExam) {
       html += '<div class="note" style="margin-bottom:10px">درس مراجعة — فيديو فقط، من غير امتحان.</div>';
     }
 
@@ -501,7 +501,7 @@
         html += "</div>";
       }
     } else {
-      html += '<div class="note">لم يُنشر الفيديو على القناة بعد.' + (st.hasExam ? " الامتحان متاح." : "") + "</div>";
+      html += '<div class="note">' + (st.hasExam ? "الدرس ده امتحان — مفيش فيديو." : "لم يُنشر الفيديو على القناة بعد.") + "</div>";
     }
 
     if (st.hasExam) {
@@ -679,7 +679,18 @@
             ? '<div class="note gold">هذه محاولة <b>تدريب</b>. درجتك الرسمية هي المحاولة الأولى: <b>' + att[0].pct + "٪</b> — ولن تتغير.</div>"
             : '<div class="note">هذه هي <b>المحاولة الرسمية</b> — الدرجة التي تُحتسب في التقرير. أجب عن جميع الأسئلة بتركيز.</div>')) +
       '<div id="qWrap">';
+    var openCount = 0;
     lesson.exam.questions.forEach(function (q, i) {
+      if (q.open) {
+        openCount++;
+        html += '<div class="q card tight" data-q="' + i + '">' +
+          '<div class="qtext"><span class="qnum">' + (i + 1) + "</span>" + esc(q.q) + "</div>" +
+          '<div class="note" style="margin:8px 0">سؤال مقالي — اكتب حلك في الكراسة، وبعدين شوف الإجابة النموذجية. مش بيتحسب في الدرجة.</div>' +
+          '<button class="btn ghost sm" type="button" data-reveal="' + i + '">أظهر الإجابة النموذجية</button>' +
+          '<div class="note gold" id="rev' + i + '" style="display:none;margin-top:8px">' + esc(q.answer || "") + "</div>" +
+          "</div>";
+        return;
+      }
       html += '<div class="q card tight" data-q="' + i + '">' +
         '<div class="qtext"><span class="qnum">' + (i + 1) + "</span>" + esc(q.q) + "</div>";
       perms[i].forEach(function (oi, di) {
@@ -694,6 +705,14 @@
       "</div>";
     app.innerHTML = html;
 
+    Array.prototype.forEach.call(app.querySelectorAll("[data-reveal]"), function (btn) {
+      btn.onclick = function () {
+        var i = btn.getAttribute("data-reveal");
+        var el = document.getElementById("rev" + i);
+        if (el) el.style.display = el.style.display === "none" ? "block" : "none";
+      };
+    });
+
     Array.prototype.forEach.call(app.querySelectorAll(".opt"), function (btn) {
       btn.onclick = function () {
         var qi = +btn.getAttribute("data-q"), oi = +btn.getAttribute("data-o");
@@ -702,9 +721,10 @@
           b.classList.toggle("sel", b === btn);
         });
         var done = answers.filter(function (a) { return a !== null; }).length;
+        var need = answers.length - openCount;
         var hint = document.getElementById("examHint");
-        if (hint) hint.textContent = "أجبت " + done + " من " + answers.length;
-        document.getElementById("submitExam").disabled = done !== answers.length;
+        if (hint) hint.textContent = "أجبت " + done + " من " + need;
+        document.getElementById("submitExam").disabled = done !== need;
       };
     });
 
@@ -760,6 +780,10 @@
     lesson.exam.questions.forEach(function (q, i) {
       var d = r.result.detail[i];
       html += '<div class="card tight"><div class="qtext"><span class="qnum">' + (i + 1) + "</span>" + esc(q.q) + "</div>";
+      if (q.open) {
+        html += '<div class="note gold" style="margin:8px 0 0">الإجابة النموذجية: ' + esc(q.answer || "") + "</div></div>";
+        return;
+      }
       q.o.forEach(function (opt, oi) {
         var cls = oi === q.a ? "correct" : (oi === d.chosen ? "wrong" : "");
         html += '<div class="opt ' + cls + '"><span class="mark">' + (oi === q.a ? "✓" : (oi === d.chosen ? "✕" : ["أ", "ب", "ج", "د"][oi])) + "</span><span>" + esc(opt) + "</span></div>";

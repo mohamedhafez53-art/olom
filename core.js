@@ -324,12 +324,16 @@
 
   function gradeExam(exam, answers) {
     var correct = 0;
+    var total = 0;
     var detail = exam.questions.map(function (q, i) {
+      if (q.open) {
+        return { index: i, chosen: null, correctIndex: null, ok: null, open: true };
+      }
+      total++;
       var ok = answers[i] === q.a;
       if (ok) correct++;
       return { index: i, chosen: answers[i], correctIndex: q.a, ok: ok };
     });
-    var total = exam.questions.length;
     return {
       correct: correct,
       total: total,
