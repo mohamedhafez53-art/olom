@@ -156,6 +156,12 @@
     });
     var avg = examsCounted ? Math.round(sum / examsCounted) : null;
     var unlocked = true;
+    if (chapter.free) {
+      return {
+        id: chapter.id, name: chapter.name, lessons: lessons, done: done, total: lessons.length,
+        avg: avg, unlocked: true, prevAvg: null, prevNeeded: 0, prevTaken: 0, passRate: passRate
+      };
+    }
     if (chapterIndex > 0) {
       var prev = chapters[chapterIndex - 1];
       var prevLessons = prev.lessons || [];
