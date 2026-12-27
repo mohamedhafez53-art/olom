@@ -1245,6 +1245,804 @@ window.CONTENT = {
         }
       ]
     },
+      {
+        id: "math4-t1",
+        name: "رياضيات — الصف الرابع الابتدائي",
+        term: "الترم الأول",
+        subject: "الرياضيات",
+        grade: "4",
+        chapters: [
+        {
+          id: "m4-c1",
+          name: "القيمة المكانية",
+          lessons: [
+            {
+              id: "m4-l1-1", code: "1-1", name: "الأعداد الكبيرة",
+              videos: [{ id: "da3fGPCtzig", title: "الأعداد الكبيرة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l1-2", code: "1-2", name: "تغيير القِيَم المكانية",
+              videos: [{ id: "G-w_d-qhGmk", title: "تغيير القِيَم المكانية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l1-3", code: "1-3", name: "صيغ متنوعة لكتابة الأعداد",
+              videos: [{ id: "79HiFttoPu8", title: "صيغ متنوعة لكتابة الأعداد" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l1-4", code: "1-4", name: "تكوين الأعداد وتحليلها",
+              videos: [{ id: "Ndgdh4Whfaw", title: "تكوين الأعداد وتحليلها" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l1-5", code: "1-5", name: "مقارنة الأعداد الكبيرة",
+              videos: [{ id: "DEkozr534lc", title: "مقارنة الأعداد الكبيرة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l1-6", code: "1-6", name: "مقارنة الأعداد في صيغ مختلفة",
+              videos: [{ id: "a0g_vRQ7LYA", title: "مقارنة الأعداد في صيغ مختلفة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l1-7", code: "1-7", name: "ترتيب الأعداد تنازليًا وتصاعديًا",
+              videos: [{ id: "HaCzvh11Bj0", title: "ترتيب الأعداد تنازليًا وتصاعديًا" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l1-8", code: "1-8", name: "قواعد التقريب",
+              videos: [{ id: "UI_sEOAFunw", title: "قواعد التقريب" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m4-c2",
+          name: "إستراتيجيات الجمع والطرح",
+          lessons: [
+            {
+              id: "m4-l2-1", code: "2-1", name: "خواص عملية الجمع",
+              videos: [{ id: "DOEVuXPdsrs", title: "خواص عملية الجمع" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l2-2", code: "2-2", name: "الجمع مع إعادة التسمية",
+              videos: [{ id: "edXKpmakrAQ", title: "الجمع مع إعادة التسمية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l2-3", code: "2-3", name: "الطرح مع إعادة التسمية",
+              videos: [{ id: "XDSNDj-JWWo", title: "الطرح مع إعادة التسمية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l2-4", code: "2-4", name: "النماذج الشريطية والمتغيرات والمسائل الكلامية",
+              videos: [{ id: "9amXMQN87Gk", title: "النماذج الشريطية والمتغيرات والمسائل الكلامية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l2-5", code: "2-5", name: "حل مسائل كلامية متعددة الخطوات باستخدام الجمع والطرح",
+              videos: [{ id: "Tg4Hufkzntg", title: "حل مسائل كلامية متعددة الخطوات باستخدام الجمع والطرح" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m4-c3",
+          name: "مفاهيم القياس",
+          lessons: [
+            {
+              id: "m4-l3-1", code: "3-1", name: "قياس الطول",
+              videos: [{ id: "PUFhEwEXkeA", title: "قياس الطول" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l3-2", code: "3-2", name: "قياس الكتلة",
+              videos: [{ id: "46UiK2jw0Xs", title: "قياس الكتلة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l3-3", code: "3-3", name: "وحدات قياس السعة",
+              videos: [{ id: "TCzx7RH2oWI", title: "وحدات قياس السعة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l3-4", code: "3-4", name: "وحدات قياس الوقت",
+              videos: [{ id: "q5M3JOQvk4I", title: "وحدات قياس الوقت" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l3-5", code: "3-5", name: "الوقت المنقضي",
+              videos: [{ id: "XO59kNSfniA", title: "الوقت المنقضي" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l3-6", code: "3-6", name: "تطبيقات القياس ١",
+              videos: [{ id: "SlY6b5cutok", title: "تطبيقات القياس ١" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l3-7", code: "3-7", name: "تطبيقات القياس ٢",
+              videos: [{ id: "dxNfT2J2b0A", title: "تطبيقات القياس ٢" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m4-c4",
+          name: "المساحة والمحيط",
+          lessons: [
+            {
+              id: "m4-l4-1", code: "4-1", name: "إيجاد المحيط",
+              videos: [{ id: "9uMIVeOGdqg", title: "إيجاد المحيط" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l4-2", code: "4-2", name: "إيجاد المساحة",
+              videos: [{ id: "ZsfXFM56hoI", title: "إيجاد المساحة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l4-3", code: "4-3", name: "أبعاد مجهولة",
+              videos: [{ id: "XKpG6GOSN-E", title: "أبعاد مجهولة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l4-4", code: "4-4", name: "الأشكال الهندسية المركّبة",
+              videos: [{ id: "bStoAeCWdPE", title: "الأشكال الهندسية المركّبة" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m4-c5",
+          name: "عملية الضرب كعلاقة",
+          lessons: [
+            {
+              id: "m4-l5-1", code: "5-1", name: "مقارنة الأعداد باستخدام عملية الضرب",
+              videos: [{ id: "z_nFlSM9o5A", title: "مقارنة الأعداد باستخدام عملية الضرب" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l5-2", code: "5-2", name: "تكوين معادلات للمقارنة باستخدام عملية الضرب",
+              videos: [{ id: "Mpa5BdiDUBs", title: "تكوين معادلات للمقارنة باستخدام عملية الضرب" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l5-3", code: "5-3", name: "حل معادلات للمقارنة باستخدام عملية الضرب",
+              videos: [{ id: "RectbnDdNy0", title: "حل معادلات للمقارنة باستخدام عملية الضرب" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l5-4", code: "5-4", name: "خاصية الإبدال في عملية الضرب",
+              videos: [{ id: "iRbWLriyqP8", title: "خاصية الإبدال في عملية الضرب" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l5-5", code: "5-5", name: "خاصية العنصر المحايد والضرب في صفر",
+              videos: [{ id: "Z2jOpxPIEC4", title: "خاصية العنصر المحايد والضرب في صفر" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l5-6", code: "5-6", name: "خاصية الدمج في عملية الضرب",
+              videos: [{ id: "Drjmj9XRrUs", title: "خاصية الدمج في عملية الضرب" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l5-7", code: "5-7", name: "تطبيق الأنماط في عملية الضرب",
+              videos: [{ id: "Zgg_ngdJtHU", title: "تطبيق الأنماط في عملية الضرب" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m4-c6",
+          name: "العوامل والمضاعفات",
+          lessons: [
+            {
+              id: "m4-l6-1", code: "6-1", name: "تحديد عوامل الأعداد الصحيحة",
+              videos: [{ id: "kd_2uPoLiVY", title: "تحديد عوامل الأعداد الصحيحة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l6-2", code: "6-2", name: "الأعداد الأولية والأعداد متعددة العوامل",
+              videos: [{ id: "iOl9UyItrHI", title: "الأعداد الأولية والأعداد متعددة العوامل" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l6-3", code: "6-3", name: "العامل المشترك الأكبر (ع.م.أ)",
+              videos: [{ id: "LhljyoyhL_0", title: "العامل المشترك الأكبر (ع.م.أ)" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l6-4", code: "6-4", name: "تحديد مضاعفات الأعداد الصحيحة",
+              videos: [{ id: "_57UNHv9pxw", title: "تحديد مضاعفات الأعداد الصحيحة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l6-5", code: "6-5", name: "المضاعفات المشتركة",
+              videos: [{ id: "PHQAPOmoMvE", title: "المضاعفات المشتركة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l6-6", code: "6-6", name: "العلاقات بين العوامل والمضاعفات",
+              videos: [{ id: "94unKQMbyhs", title: "العلاقات بين العوامل والمضاعفات" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m4-c7",
+          name: "عمليتا الضرب والقسمة: الحساب والعلاقات",
+          lessons: [
+            {
+              id: "m4-l7-1", code: "7-1", name: "إستراتيجية نموذج مساحة المستطيل",
+              videos: [{ id: "Zv7GK4LDGV4", title: "إستراتيجية نموذج مساحة المستطيل" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l7-2", code: "7-2", name: "خاصية التوزيع",
+              videos: [{ id: "4MYCkm7V2iw", title: "خاصية التوزيع" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l7-3", code: "7-3", name: "خوارزمية عملية الضرب بالتجزئة",
+              videos: [{ id: "Nm_6KP2kayc", title: "خوارزمية عملية الضرب بالتجزئة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l7-4", code: "7-4", name: "الضرب في عدد مكون من رقم واحد",
+              videos: [{ id: "vVf0XD7BwnU", title: "الضرب في عدد مكون من رقم واحد" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l7-5", code: "7-5", name: "ضرب عدد مكون من رقمين في مضاعفات العدد ١٠",
+              videos: [{ id: "huLj5T-h0yA", title: "ضرب عدد مكون من رقمين في مضاعفات العدد ١٠" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l7-6", code: "7-6", name: "استكشاف باقي القسمة",
+              videos: [{ id: "At1ovZDJIAU", title: "استكشاف باقي القسمة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l7-7", code: "7-7", name: "الأنماط في عملية القسمة",
+              videos: [{ id: "XLIgvMve09o", title: "الأنماط في عملية القسمة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l7-8", code: "7-8", name: "القسمة باستخدام نموذج مساحة المستطيل",
+              videos: [{ id: "_xwtQRpjYfY", title: "القسمة باستخدام نموذج مساحة المستطيل" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l7-9", code: "7-9", name: "خوارزمية خارج القسمة بالتجزئة",
+              videos: [{ id: "yQQQnh9xx7Y", title: "خوارزمية خارج القسمة بالتجزئة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l7-10", code: "7-10", name: "خوارزمية القسمة المعيارية",
+              videos: [{ id: "pmA368intf4", title: "خوارزمية القسمة المعيارية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l7-11", code: "7-11", name: "القسمة والضرب",
+              videos: [{ id: "Poayr2EPaR4", title: "القسمة والضرب" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m4-c8",
+          name: "ترتيب العمليات",
+          lessons: [
+            {
+              id: "m4-l8-1", code: "8-1", name: "ترتيب إجراء العمليات الحسابية",
+              videos: [{ id: "ORR5yB9dguE", title: "ترتيب إجراء العمليات الحسابية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m4-l8-2", code: "8-2", name: "ترتيب العمليات والمسائل الكلامية",
+              videos: [{ id: "_E9xEQH70EY", title: "ترتيب العمليات والمسائل الكلامية" }],
+              reviewOnly: true
+            }
+          ]
+        }
+        ]
+      },
+      {
+        id: "math5-t1",
+        name: "رياضيات — الصف الخامس الابتدائي",
+        term: "الترم الأول",
+        subject: "الرياضيات",
+        grade: "5",
+        chapters: [
+        {
+          id: "m5-c1",
+          name: "القيمة المكانية للأعداد العشرية وحسابها",
+          lessons: [
+            {
+              id: "m5-l1-1", code: "1-1", name: "الكسور العشرية حتى جزء من الألف",
+              videos: [{ id: "Ro3Dy1VmyO8", title: "الكسور العشرية حتى جزء من الألف" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l1-2", code: "1-2", name: "تغيير القيم المكانية",
+              videos: [{ id: "hO-7UxahVYw", title: "تغيير القيم المكانية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l1-3", code: "1-3", name: "تكوين الكسور العشرية وتحليلها",
+              videos: [{ id: "dulfm6gJZos", title: "تكوين الكسور العشرية وتحليلها" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l1-4", code: "1-4", name: "مقارنة الكسور العشرية",
+              videos: [{ id: "3VnW4aZn8D8", title: "مقارنة الكسور العشرية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l1-5", code: "1-5", name: "تقريب الكسور العشرية",
+              videos: [{ id: "j5C8xlbLS3g", title: "تقريب الكسور العشرية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l1-6", code: "1-6", name: "تقدير مجموع الأعداد العشرية",
+              videos: [{ id: "V3cJsrB5Elo", title: "تقدير مجموع الأعداد العشرية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l1-7", code: "1-7", name: "نمذجة جمع الكسور العشرية",
+              videos: [{ id: "v1vwtW2rUVE", title: "نمذجة جمع الكسور العشرية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l1-8", code: "1-8", name: "نمذجة طرح الكسور العشرية",
+              videos: [{ id: "BQC5kpNrMCc", title: "نمذجة طرح الكسور العشرية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l1-9", code: "1-9", name: "تقدير الفرق بين عددين عشريين",
+              videos: [{ id: "nSQAB20zwPc", title: "تقدير الفرق بين عددين عشريين" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l1-10", code: "1-10", name: "طرح الكسور العشرية حتى جزء من الألف",
+              videos: [{ id: "DeR53w8IckE", title: "طرح الكسور العشرية حتى جزء من الألف" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l1-11", code: "1-11", name: "مسائل كلامية على الكسور العشرية",
+              videos: [{ id: "d2m28H8HF8U", title: "مسائل كلامية على الكسور العشرية" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m5-c2",
+          name: "العلاقات بين الأعداد",
+          lessons: [
+            {
+              id: "m5-l2-1", code: "2-1", name: "التعبيرات الرياضية والمعادلات والمتغيرات",
+              videos: [{ id: "FhuvLNjpsGU", title: "التعبيرات الرياضية والمعادلات والمتغيرات" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l2-2", code: "2-2", name: "المتغيرات في المعادلات",
+              videos: [{ id: "vtDWzghjCKA", title: "المتغيرات في المعادلات" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l2-3", code: "2-3", name: "القصص والأعداد",
+              videos: [{ id: "Y1TF0NDVfaU", title: "القصص والأعداد" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l2-4", code: "2-4", name: "تحليل العدد إلى عوامل أولية",
+              videos: [{ id: "Oxqy2_whbBQ", title: "تحليل العدد إلى عوامل أولية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l2-5", code: "2-5", name: "العامل المشترك الأكبر (ع.م.أ)",
+              videos: [{ id: "8nWbOCGfBes", title: "العامل المشترك الأكبر (ع.م.أ)" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l2-6", code: "2-6", name: "تحديد المضاعفات",
+              videos: [{ id: "9myMFqEld5k", title: "تحديد المضاعفات" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l2-7", code: "2-7", name: "المضاعف المشترك الأصغر (م.م.أ)",
+              videos: [{ id: "nVvttEywAKM", title: "المضاعف المشترك الأصغر (م.م.أ)" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l2-8", code: "2-8", name: "عوامل أم مضاعفات؟",
+              videos: [{ id: "ll1Je1hV74Y", title: "عوامل أم مضاعفات؟" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m5-c3",
+          name: "ضرب الأعداد الصحيحة",
+          lessons: [
+            {
+              id: "m5-l3-1", code: "3-1", name: "استخدام نموذج مساحة المستطيل في عملية الضرب",
+              videos: [{ id: "q0uVAAJR6N4", title: "استخدام نموذج مساحة المستطيل في عملية الضرب" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l3-2", code: "3-2", name: "خاصية التوزيع في عملية الضرب",
+              videos: [{ id: "_BKovbQS-Hw", title: "خاصية التوزيع في عملية الضرب" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l3-3", code: "3-3", name: "الضرب في عدد مكوّن من رقمين باستخدام الخوارزمية المعيارية",
+              videos: [{ id: "4F3imuNuREc", title: "الضرب في عدد مكوّن من رقمين باستخدام الخوارزمية المعيارية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l3-4", code: "3-4", name: "ضرب الأعداد متعددة الأرقام",
+              videos: [{ id: "Uytvs2O4nCA", title: "ضرب الأعداد متعددة الأرقام" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l3-5", code: "3-5", name: "مسائل كلامية على الضرب",
+              videos: [{ id: "cX8gmZYFMXA", title: "مسائل كلامية على الضرب" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m5-c4",
+          name: "القسمة على أعداد صحيحة",
+          lessons: [
+            {
+              id: "m5-l4-1", code: "4-1", name: "القسمة باستخدام نموذج مساحة المستطيل",
+              videos: [{ id: "x_Cq-UyqNsw", title: "القسمة باستخدام نموذج مساحة المستطيل" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l4-2", code: "4-2", name: "تقدير خارج القسمة",
+              videos: [{ id: "1r2U4G-G7X8", title: "تقدير خارج القسمة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l4-3", code: "4-3", name: "استخدام خوارزمية القسمة",
+              videos: [{ id: "tmgdxUCSGI4", title: "استخدام خوارزمية القسمة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l4-4", code: "4-4", name: "علاقة القسمة بالضرب",
+              videos: [{ id: "LsXA-smLOhM", title: "علاقة القسمة بالضرب" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l4-5", code: "4-5", name: "مسائل كلامية متعددة الخطوات",
+              videos: [{ id: "n2kOGKhHo_8", title: "مسائل كلامية متعددة الخطوات" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m5-c5",
+          name: "عمليتا الضرب والقسمة مع الكسور العشرية",
+          lessons: [
+            {
+              id: "m5-l5-1", code: "5-1", name: "الضرب في قوى العدد ١٠",
+              videos: [{ id: "iPFcaSnnxCI", title: "الضرب في قوى العدد ١٠" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l5-2", code: "5-2", name: "ضرب الكسور العشرية في أعداد صحيحة",
+              videos: [{ id: "CXCJFSMXd0c", title: "ضرب الكسور العشرية في أعداد صحيحة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l5-3", code: "5-3", name: "ضرب الأجزاء من عشرة في أجزاء من عشرة",
+              videos: [{ id: "oBq58ttJnkI", title: "ضرب الأجزاء من عشرة في أجزاء من عشرة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l5-4", code: "5-4", name: "ضرب الكسور العشرية باستخدام نموذج مساحة المستطيل",
+              videos: [{ id: "7js_Oz9CWZs", title: "ضرب الكسور العشرية باستخدام نموذج مساحة المستطيل" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l5-5", code: "5-5", name: "ضرب الكسور العشرية حتى جزء من مائة",
+              videos: [{ id: "S2ZGctatxWU", title: "ضرب الكسور العشرية حتى جزء من مائة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l5-6", code: "5-6", name: "ضرب الكسور العشرية حتى جزء من الألف",
+              videos: [{ id: "zR8cY6eOPjI", title: "ضرب الكسور العشرية حتى جزء من الألف" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l5-7", code: "5-7", name: "الكسور العشرية والنظام المتري",
+              videos: [{ id: "kp2LtoZmY9c", title: "الكسور العشرية والنظام المتري" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l5-8", code: "5-8", name: "القياس والكسور العشرية وقوى العدد ١٠",
+              videos: [{ id: "VAv0XaFqm6U", title: "القياس والكسور العشرية وقوى العدد ١٠" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l5-9", code: "5-9", name: "حل مسائل كلامية متعددة الخطوات",
+              videos: [{ id: "gvZ4cDD8tK0", title: "حل مسائل كلامية متعددة الخطوات" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l5-10", code: "5-10", name: "القسمة على قوى العدد ١٠",
+              videos: [{ id: "LfLtt4zlvO0", title: "القسمة على قوى العدد ١٠" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l5-11", code: "5-11", name: "الأنماط والعلاقات في قوى العدد ١٠",
+              videos: [{ id: "7lC416ZwbKs", title: "الأنماط والعلاقات في قوى العدد ١٠" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l5-12", code: "5-12", name: "قسمة كسور عشرية على أعداد صحيحة",
+              videos: [{ id: "ixYWq8m5PB4", title: "قسمة كسور عشرية على أعداد صحيحة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l5-13", code: "5-13", name: "قسمة كسور عشرية على كسور عشرية",
+              videos: [{ id: "mMRL-_qq3Yg", title: "قسمة كسور عشرية على كسور عشرية" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m5-c6",
+          name: "التعبيرات العددية والأنماط",
+          lessons: [
+            {
+              id: "m5-l6-1", code: "6-1", name: "ترتيب إجراء العمليات الحسابية",
+              videos: [{ id: "5LGlxRyPlLI", title: "ترتيب إجراء العمليات الحسابية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l6-2", code: "6-2", name: "تعبيرات عددية تتضمن أقواسًا",
+              videos: [{ id: "YeeUWB7ptsI", title: "تعبيرات عددية تتضمن أقواسًا" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l6-3", code: "6-3", name: "كتابة تعبير عددي لتمثيل موقف ما",
+              videos: [{ id: "vKFkWvQZ7vA", title: "كتابة تعبير عددي لتمثيل موقف ما" }],
+              reviewOnly: true
+            },
+            {
+              id: "m5-l6-4", code: "6-4", name: "تحديد الأنماط العددية",
+              videos: [{ id: "3N8Rj7v98eY", title: "تحديد الأنماط العددية" }],
+              reviewOnly: true
+            }
+          ]
+        }
+        ]
+      },
+      {
+        id: "math6-t1",
+        name: "رياضيات — الصف السادس الابتدائي",
+        term: "الترم الأول",
+        subject: "الرياضيات",
+        grade: "6",
+        chapters: [
+        {
+          id: "m6-c1",
+          name: "قابلية القسمة والعوامل والمضاعفات",
+          lessons: [
+            {
+              id: "m6-l1-1", code: "1-1", name: "قابلية القسمة",
+              videos: [{ id: "P3Mrhz-qaA8", title: "قابلية القسمة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l1-2", code: "1-2", name: "تحليل العدد إلى عوامله الأولية",
+              videos: [{ id: "vNInki1Zxxo", title: "تحليل العدد إلى عوامله الأولية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l1-3", code: "1-3", name: "كتابة تعبيرات عددية باستخدام ع.م.أ",
+              videos: [{ id: "E_qN1lcD-TY", title: "كتابة تعبيرات عددية باستخدام ع.م.أ" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l1-4", code: "1-4", name: "تحليل المضاعف المشترك الأصغر",
+              videos: [{ id: "AAl2ER7ARWY", title: "تحليل المضاعف المشترك الأصغر" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m6-c2",
+          name: "الأعداد النسبية",
+          lessons: [
+            {
+              id: "m6-l2-1", code: "2-1", name: "استخدام خط الأعداد لوصف البيانات",
+              videos: [{ id: "gIUhck2qepk", title: "استخدام خط الأعداد لوصف البيانات" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l2-2", code: "2-2", name: "استخدام خط الأعداد والرموز لمقارنة الأعداد",
+              videos: [{ id: "ULCwp_tkb6M", title: "استخدام خط الأعداد والرموز لمقارنة الأعداد" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l2-3", code: "2-3", name: "تحليل الأعداد النسبية باستخدام النماذج",
+              videos: [{ id: "mSynjmSFNBY", title: "تحليل الأعداد النسبية باستخدام النماذج" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l2-4", code: "2-4", name: "مقارنة الأعداد النسبية وترتيبها",
+              videos: [{ id: "LZxiR2AXdAg", title: "مقارنة الأعداد النسبية وترتيبها" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l2-5", code: "2-5", name: "استكشاف القيمة المطلقة",
+              videos: [{ id: "F1asFbE4nlI", title: "استكشاف القيمة المطلقة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l2-6", code: "2-6", name: "مقارنة القيم المطلقة",
+              videos: [{ id: "6L6FSpLLIkk", title: "مقارنة القيم المطلقة" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m6-c3",
+          name: "المقادير الجبرية",
+          lessons: [
+            {
+              id: "m6-l3-1", code: "3-1", name: "تكوين تعبيرات رياضية",
+              videos: [{ id: "SrHCBc14NyY", title: "تكوين تعبيرات رياضية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l3-2", code: "3-2", name: "تحليل التعبيرات الرياضية",
+              videos: [{ id: "psnxCPBiBKk", title: "تحليل التعبيرات الرياضية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l3-3", code: "3-3", name: "كتابة مقادير جبرية",
+              videos: [{ id: "-FZFqhNCwfk", title: "كتابة مقادير جبرية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l3-4", code: "3-4", name: "ترتيب العمليات والأسس",
+              videos: [{ id: "krpEtVk1fVY", title: "ترتيب العمليات والأسس" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l3-5", code: "3-5", name: "إيجاد قيمة المقدار الجبري",
+              videos: [{ id: "SkeQPI-qXs4", title: "إيجاد قيمة المقدار الجبري" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l3-6", code: "3-6", name: "تطبيقات على المقادير الجبرية",
+              videos: [{ id: "KzR5opGseYw", title: "تطبيقات على المقادير الجبرية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l3-7", code: "3-7", name: "تحديد المقادير الجبرية المتكافئة",
+              videos: [{ id: "HphAT1aj6g8", title: "تحديد المقادير الجبرية المتكافئة" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m6-c4",
+          name: "المعادلات والمتباينات",
+          lessons: [
+            {
+              id: "m6-l4-1", code: "4-1", name: "حل المعادلات الجبرية",
+              videos: [{ id: "sjX0UAKFCqo", title: "حل المعادلات الجبرية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l4-2", code: "4-2", name: "استكشاف المتباينات",
+              videos: [{ id: "IVlVO-mhUhE", title: "استكشاف المتباينات" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l4-3", code: "4-3", name: "حل المتباينات",
+              videos: [{ id: "XvDNa_dA41Y", title: "حل المتباينات" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m6-c5",
+          name: "المتغيرات التابعة والمستقلة",
+          lessons: [
+            {
+              id: "m6-l5-1", code: "5-1", name: "العلاقة بين المتغير التابع والمتغير المستقل",
+              videos: [{ id: "Limtnqks49c", title: "العلاقة بين المتغير التابع والمتغير المستقل" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l5-2", code: "5-2", name: "تطبيقات على المتغيرات التابعة والمستقلة",
+              videos: [{ id: "Qtvb3bFzig4", title: "تطبيقات على المتغيرات التابعة والمستقلة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l5-3", code: "5-3", name: "تحليل العلاقة بين المتغير التابع والمستقل",
+              videos: [{ id: "vwvPLiaOvfw", title: "تحليل العلاقة بين المتغير التابع والمستقل" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l5-4", code: "5-4", name: "التمثيل البياني للمتغيرات التابعة والمستقلة",
+              videos: [{ id: "DIUzClt0Zk0", title: "التمثيل البياني للمتغيرات التابعة والمستقلة" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m6-c6",
+          name: "توزيع البيانات",
+          lessons: [
+            {
+              id: "m6-l6-1", code: "6-1", name: "البيانات والأسئلة الإحصائية",
+              videos: [{ id: "vDi-nASpnLo", title: "البيانات والأسئلة الإحصائية" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l6-2", code: "6-2", name: "استكشاف المدرج التكراري",
+              videos: [{ id: "QuHftg39rHs", title: "استكشاف المدرج التكراري" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l6-3", code: "6-3", name: "تمثيل البيانات بالمدرج التكراري",
+              videos: [{ id: "e71ib-Oi-sw", title: "تمثيل البيانات بالمدرج التكراري" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l6-4", code: "6-4", name: "استكشاف المخطط الصندوقي",
+              videos: [{ id: "sT_b81tLbJE", title: "استكشاف المخطط الصندوقي" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l6-5", code: "6-5", name: "تطبيقات على التمثيلات البيانية",
+              videos: [{ id: "qZZeqrqRHTk", title: "تطبيقات على التمثيلات البيانية" }],
+              reviewOnly: true
+            }
+          ]
+        },
+        {
+          id: "m6-c7",
+          name: "مقاييس النزعة المركزية والانتشار",
+          lessons: [
+            {
+              id: "m6-l7-1", code: "7-1", name: "استكشاف توازن مجموعات البيانات",
+              videos: [{ id: "Z2lQP3mBXLg", title: "استكشاف توازن مجموعات البيانات" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l7-2", code: "7-2", name: "تفسير الوسط الحسابي",
+              videos: [{ id: "s9oiKTHHRQ0", title: "تفسير الوسط الحسابي" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l7-3", code: "7-3", name: "استكشاف الوسيط والمنوال والقيم المتطرفة",
+              videos: [{ id: "_ReKgekXYpo", title: "استكشاف الوسيط والمنوال والقيم المتطرفة" }],
+              reviewOnly: true
+            },
+            {
+              id: "m6-l7-4", code: "7-4", name: "استكشاف المدى",
+              videos: [{ id: "IDkytOa2hWA", title: "استكشاف المدى" }],
+              reviewOnly: true
+            }
+          ]
+        }
+        ]
+      }
   ],
 
   soon: [
