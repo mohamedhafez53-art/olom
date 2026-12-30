@@ -179,14 +179,14 @@ p { margin: 0 0 10px; color: var(--ink-2); }
 .q .qtext { font-weight: 600; font-size: 15.5px; margin-bottom: 10px; line-height: 1.6; }
 .q .qnum { color: var(--accent); font-weight: 800; margin-left: 6px; }
 .opt {
-  display: flex; align-items: flex-start; gap: 10px;
+  display: flex; align-items: center; gap: 10px; direction: rtl; flex-direction: row;
   width: 100%; text-align: right; padding: 12px 14px; margin-bottom: 8px;
   border-radius: 12px; border: 1px solid transparent; background: #f4f8fa;
   font-size: 15px; line-height: 1.55; color: var(--ink); min-height: 48px;
 }
-.opt > span:last-child { flex: 1 1 auto; }
+.opt > span:last-child { flex: 1 1 auto; text-align: right; }
 .opt .mark {
-  width: 22px; height: 22px; flex: 0 0 22px; border-radius: 50%;
+  width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%;
   border: 1.5px solid #c9d6db; display: grid; place-items: center;
   font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px;
 }
