@@ -181,7 +181,7 @@ p { margin: 0 0 10px; color: var(--ink-2); }
 .opt {
   display: flex; align-items: flex-start; gap: 10px;
   width: 100%; text-align: right; padding: 12px 14px; margin-bottom: 8px;
-  border-radius: 12px; border: 1px solid var(--line); background: #fff;
+  border-radius: 12px; border: 1px solid transparent; background: #f4f8fa;
   font-size: 15px; line-height: 1.55; color: var(--ink); min-height: 48px;
 }
 .opt > span:last-child { flex: 1 1 auto; }
@@ -190,7 +190,8 @@ p { margin: 0 0 10px; color: var(--ink-2); }
   border: 1.5px solid #c9d6db; display: grid; place-items: center;
   font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px;
 }
-.opt.sel { border-color: var(--brand-2); border-width: 2px; background: #f2f8fa; }
+.opt .mark { background: #fff; }
+.opt.sel { border: 2px solid var(--brand-2); background: #eaf5f7; }
 .opt.sel .mark { border-color: var(--brand-2); background: var(--brand-2); color: #fff; }
 .opt.correct { border-color: var(--ok); background: var(--ok-soft); }
 .opt.correct .mark { border-color: var(--ok); background: var(--ok); color: #fff; }
