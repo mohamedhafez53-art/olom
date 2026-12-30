@@ -800,6 +800,11 @@
   }
 
   /* ============ تقرير ولي الأمر ============ */
+  function phoneOrDemo(p) {
+    var digits = String(p || "").replace(/\D/g, "");
+    if (/^0100{5,}/.test(digits) || /^0{6,}/.test(digits)) return "بيانات تجريبية";
+    return ltr(Core.formatPhone(p));
+  }
   function renderReport() {
     var st = me();
     var prog = myProgress();
@@ -807,9 +812,9 @@
     var html = '<div class="screen">' +
       '<div class="row between no-print"><h1 style="margin:0">تقرير ولي الأمر</h1>' +
       '<button class="btn ghost sm" type="button" id="printBtn">طباعة / PDF</button></div>' +
-      '<p class="sub">الطالب: <b>' + esc(st.name) + "</b> · " + ltr(Core.formatPhone(st.phone)) +
-      " · ولي الأمر: " + ltr(Core.formatPhone(st.parentPhone)) + "</p>" +
-      '<div class="note gold">آخر تحديث: ' + esc(fmtDate(rep.generatedAt)) + "</div>";
+      '<p class="sub">الطالب: <b>' + esc(st.name) + "</b> · " + phoneOrDemo(st.phone) +
+      " · ولي الأمر: " + phoneOrDemo(st.parentPhone) + "</p>" +
+      '<div class="note gold">آخر نشاط: ' + esc(fmtDate(rep.generatedAt)) + "</div>";
 
     html += '<div class="stats">' +
       '<div class="stat"><div class="v">' + rep.overall.pct + '٪</div><div class="k">نسبة إتمام المنهج</div></div>' +
