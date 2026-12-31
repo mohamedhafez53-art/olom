@@ -99,12 +99,15 @@
     var parts = hash.split("/").filter(Boolean);
     var page = parts[0] || "home";
     stopWatchTimer();
-    if (!me() && ["home", "chapters", "chapter", "lesson", "exam", "result", "report", "account", "teacher"].indexOf(page) >= 0) {
+    if (!me() && ["home", "stage", "grade", "subject", "chapters", "chapter", "lesson", "exam", "result", "report", "account", "teacher"].indexOf(page) >= 0) {
       renderAuth("login");
       return;
     }
     switch (page) {
-      case "home": renderHome(); break;
+      case "home": renderStages(); break;
+      case "stage": renderStageGrades(parts[1]); break;
+      case "grade": renderGradeSubjects(parts[1]); break;
+      case "subject": renderSubject(parts[1]); break;
       case "chapters": renderChapters(); break;
       case "chapter": renderChapter(parts[1]); break;
       case "lesson": renderLesson(parts[1]); break;
@@ -399,6 +402,130 @@
       '<div class="grow"><div class="t">' + esc(c.name) + "</div>" +
       '<div class="m">' + c.done + " من " + c.total + " دروس" + (locked ? " — يُفتح بعد الفصل السابق" : "") + "</div></div>" +
       '<div class="row" style="gap:8px">' + status + '<span class="go">›</span></div></div>';
+  }
+
+
+  /* ============ التنقّل: مرحلة ← صف ← مادة ============ */
+  function blocks() { return (CONTENT.grades || []); }
+  function stageOf(g) {
+    var t = (g.grade || g.name || "");
+    if (t.indexOf("الإعدادي") >= 0 || t.indexOf("اعدادي") >= 0) return "prep";
+    return "primary";
+  }
+  var STAGES = [
+    { key: "primary", name: "الابتدائي", sub: "من الصف الثاني إلى السادس" },
+    { key: "prep", name: "الإعدادي", sub: "من الصف الأول إلى الثالث" }
+  ];
+  function stageName(k) { return k === "prep" ? "الإعدادي" : "الابتدائي"; }
+  function gradesOf(k) { return blocks().filter(function (g) { return stageOf(g) === k; }); }
+  function subjectsOf(gid) {
+    var seen = {}, out = [];
+    blocks().forEach(function (g) {
+      if (g.id !== gid) return;
+      var s = g.subject || "—";
+      if (!seen[s]) { seen[s] = 1; out.push(s); }
+    });
+    return out;
+  }
+  function blockFor(gid, subject) {
+    var hit = null;
+    blocks().forEach(function (g) { if (g.id === gid && (!subject || g.subject === subject)) hit = g; });
+    return hit;
+  }
+  function gradeLabel(g) { return (g.grade || g.name || "").replace("الصف ", ""); }
+
+  function renderStages() {
+    var prog = myProgress();
+    var html = '<div class="screen"><h1>المنصة</h1>' +
+      '<p class="sub">' + esc(P.name) + '</p>' +
+      '<div class="note">اختار المرحلة الأول.</div>';
+    STAGES.forEach(function (s) {
+      var n = gradesOf(s.key).length;
+      html += '<div class="item" data-go="/stage/' + s.key + '">' +
+        '<span class="num gold">' + (s.key === "prep" ? "إ" : "ب") + '</span>' +
+        '<div class="grow"><div class="t">' + esc(s.name) + '</div>' +
+        '<div class="m">' + esc(s.sub) + (n ? " · " + n + " صف متاح" : " · قريبًا") + '</div></div>' +
+        '<span class="go">›</span></div>';
+    });
+    html += "</div>";
+    app.innerHTML = html;
+    bindGo();
+  }
+
+  function renderStageGrades(key) {
+    var gs = gradesOf(key);
+    var html = '<div class="screen">' +
+      '<a href="#/home" class="sub" style="display:inline-block;margin-bottom:6px">‹ المراحل</a>' +
+      '<h1>' + esc(stageName(key)) + '</h1>' +
+      '<p class="sub">اختار الصف.</p><div class="list">';
+    if (!gs.length) {
+      html += '<div class="note">مفيش صفوف منشورة في المرحلة دي لحد الآن.</div>';
+    }
+    gs.forEach(function (g) {
+      var subs = subjectsOf(g.id);
+      html += '<div class="item" data-go="/grade/' + esc(g.id) + '">' +
+        '<span class="num">' + esc(gradeLabel(g).replace("الابتدائي", "").replace("الإعدادي", "").trim()) + '</span>' +
+        '<div class="grow"><div class="t">' + esc(gradeLabel(g)) + '</div>' +
+        '<div class="m">' + esc(subs.join(" · ") || "—") + " · " + esc(g.term || "") + '</div></div>' +
+        '<span class="go">›</span></div>';
+    });
+    html += "</div></div>";
+    app.innerHTML = html;
+    bindGo();
+  }
+
+  function renderGradeSubjects(gid) {
+    var g = blockFor(gid);
+    if (!g) return go("/home");
+    var subs = subjectsOf(gid);
+    var html = '<div class="screen">' +
+      '<a href="#/stage/' + stageOf(g) + '" class="sub" style="display:inline-block;margin-bottom:6px">‹ ' + esc(stageName(stageOf(g))) + '</a>' +
+      '<h1>' + esc(gradeLabel(g)) + '</h1>' +
+      '<p class="sub">اختار المادة.</p><div class="list">';
+    subs.forEach(function (s) {
+      var b = blockFor(gid, s);
+      var lessons = (b.chapters || []).reduce(function (a, c) { return a + (c.lessons || []).length; }, 0);
+      var exams = (b.chapters || []).reduce(function (a, c) {
+        return a + (c.lessons || []).filter(function (l) { return l.exam; }).length;
+      }, 0);
+      var sub = lessons ? lessons + " درسًا · امتحان بعد كل درس" : (exams ? "امتحانات ترم" : "قريبًا");
+      html += '<div class="item" data-go="/subject/' + esc(b.id) + '">' +
+        '<span class="num gold">' + (s === "الرياضيات" ? "ر" : "ع") + '</span>' +
+        '<div class="grow"><div class="t">' + esc(s) + '</div>' +
+        '<div class="m">' + esc(sub) + '</div></div>' +
+        '<span class="go">›</span></div>';
+    });
+    html += "</div></div>";
+    app.innerHTML = html;
+    bindGo();
+  }
+
+
+  function renderSubject(blockId) {
+    var b = blockFor(blockId);
+    if (!b) return go("/home");
+    var prog = myProgress();
+    var sub = { platform: CONTENT.platform, grades: [b] };
+    var chs = Core.chaptersState(prog, sub);
+    var html = '<div class="screen">' +
+      '<a href="#/grade/' + esc(b.id) + '" class="sub" style="display:inline-block;margin-bottom:6px">‹ ' + esc(gradeLabel(b)) + '</a>' +
+      '<h1>' + esc(b.subject) + '</h1>' +
+      '<p class="sub">' + esc(b.grade) + " · " + esc(b.term || "") + '</p>' +
+      '<div class="note">يُفتح الفصل عند الحصول على <b>' + (P.passRate || 70) + '٪</b> أو أكثر في امتحانات الفصل السابق. الدرجة الرسمية هي المحاولة الأولى.</div>' +
+      '<div class="list">';
+    chs.forEach(function (c, i) {
+      if (!c.unlocked) {
+        html += '<div class="item locked"><span class="num">' + (i + 1) + '</span><div class="grow">' +
+          '<div class="t">' + esc(c.name) + '</div>' +
+          '<div class="m">يتفتح بعد امتحانات «' + esc(chs[i - 1] ? chs[i - 1].name : "") + '» بمتوسط ' + (P.passRate || 70) + '٪</div></div>' +
+          '<span class="badge">مقفول</span></div>';
+      } else {
+        html += chapterItem(c, i);
+      }
+    });
+    html += "</div></div>";
+    app.innerHTML = html;
+    bindGo();
   }
 
   /* ============ الفصول ============ */
