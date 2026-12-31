@@ -152,11 +152,9 @@
     return '<div class="tabs"><button class="on" type="button">دخول</button><button type="button" id="toRegister">طالب جديد</button></div>' +
       '<div class="field"><label for="lgPhone">رقم الموبايل</label>' +
       '<input id="lgPhone" class="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
-      '<div class="field"><label for="lgPin">الرقم السري (PIN)</label>' +
-      '<input id="lgPin" class="ltr" type="password" inputmode="numeric" maxlength="6" placeholder="••••"></div>' +
       '<div id="lgErr"></div>' +
       '<button class="btn" id="lgBtn" type="button">دخول</button>' +
-      '<p class="sub" style="margin:12px 0 0">أول مرة؟ اضغط «طالب جديد» وسجّل في دقيقة.</p>';
+      '<p class="sub" style="margin:12px 0 0">أول مرة؟ اضغط «طالب جديد» — الاسم والموبايل والصف وبس.</p>';
   }
 
   function registerForm() {
@@ -165,12 +163,13 @@
     }).join("");
     return '<div class="tabs"><button type="button" id="toLogin">دخول</button><button class="on" type="button">طالب جديد</button></div>' +
       '<div class="field"><label for="rgName">اسم الطالب</label><input id="rgName" placeholder="الاسم زي ما هو في المدرسة"></div>' +
-      '<div class="field"><label for="rgPhone">موبايل الطالب</label><input id="rgPhone" class="ltr" inputmode="numeric" placeholder="01xxxxxxxxx"><div class="hint">هيتأكد بكود أوتوماتيك.</div></div>' +
-      '<div class="field"><label for="rgParent">موبايل ولي الأمر (إجباري)</label><input id="rgParent" class="ltr" inputmode="numeric" placeholder="01xxxxxxxxx"><div class="hint">عليه بيتبعت تقرير المستوى.</div></div>' +
-      '<div class="field"><label for="rgGrade">الصف والمادة</label><select id="rgGrade">' + opts + "</select></div>" +
-      '<div class="field"><label for="rgPin">اختار رقم سري (4–6 أرقام)</label><input id="rgPin" class="ltr" type="password" inputmode="numeric" maxlength="6" placeholder="••••"><div class="hint">بترجع بيه للدخول في أي وقت.</div></div>' +
+      '<div class="field"><label for="rgPhone">موبايل الطالب</label><input id="rgPhone" class="ltr" inputmode="numeric" placeholder="01xxxxxxxxx"></div>' +
+      '<div class="field"><label for="rgGrade">الصف</label><select id="rgGrade">' + opts + "</select></div>" +
+      '<details style="margin:6px 0 14px"><summary class="sub" style="cursor:pointer">إضافة موبايل ولي الأمر (اختياري)</summary>' +
+      '<div class="field" style="margin-top:10px"><input id="rgParent" class="ltr" inputmode="numeric" placeholder="01xxxxxxxxx">' +
+      '<div class="hint">لو كتبته، تقرير المستوى يبقى جاهز لولي الأمر.</div></div></details>' +
       '<div id="rgErr"></div>' +
-      '<button class="btn" id="rgBtn" type="button">التالي: تأكيد الموبايل</button>';
+      '<button class="btn" id="rgBtn" type="button">سجّل وابدأ</button>';
   }
 
   function bindAuth(mode) {
@@ -182,65 +181,55 @@
     if (mode === "login") {
       document.getElementById("lgBtn").onclick = function () {
         var phone = Core.normalizePhone(document.getElementById("lgPhone").value);
-        var pin = document.getElementById("lgPin").value.trim();
+        if (!Core.isValidMobile(phone)) return showErr("lgErr", "رقم الهاتف غير صحيح (١١ رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015).");
+        var st = state.students[phone];
+        if (st) {
+          state.session = phone; save();
+          scopeGrade(st.gradeId);
+          return go("/home");
+        }
         if (serverMode()) {
-          Cloud.login(phone, pin).then(function (res) {
-            if (!res || res.error || !res.token) {
-              var code = (res && res.data && res.data.error) || "";
-              if (code === "not_registered") return showErr("lgErr", "هذا الرقم غير مسجل. اضغط «طالب جديد».");
-              return showErr("lgErr", "الرقم السري غلط.");
-            }
+          return Cloud.login(phone, "").then(function (res) {
+            if (!res || res.error || !res.token) return showErr("lgErr", "هذا الرقم غير مسجل. اضغط «طالب جديد».");
             var stu = res.student || {};
-            state.students[phone] = state.students[phone] || {
-              phone: phone, name: stu.name || "طالب", parentPhone: stu.parentPhone || "",
-              gradeId: stu.gradeId || CONTENT.grades[0].id, pinHash: Core.hash(pin),
-              createdAt: stu.createdAt || new Date().toISOString(), verifiedAt: new Date().toISOString()
-            };
+            state.students[phone] = { phone: phone, name: stu.name || "طالب", parentPhone: stu.parentPhone || "",
+              gradeId: stu.gradeId || CONTENT.grades[0].id, pinHash: Core.hash(phone),
+              createdAt: stu.createdAt || new Date().toISOString(), verifiedAt: new Date().toISOString() };
             state.progress[phone] = state.progress[phone] || Core.emptyProgress();
             state.session = phone; save();
             scopeGrade(state.students[phone].gradeId);
             go("/home");
           });
-          return;
         }
-        var st = state.students[phone];
-        if (!st) return showErr("lgErr", "هذا الرقم غير مسجل. اضغط «طالب جديد».");
-        if (st.pinHash !== Core.hash(pin)) return showErr("lgErr", "الرقم السري غلط.");
-        state.session = phone; save();
-        scopeGrade(state.students[phone].gradeId);
-        go("/home");
+        return showErr("lgErr", "هذا الرقم غير مسجل على الجهاز. اضغط «طالب جديد».");
       };
     } else {
       document.getElementById("rgBtn").onclick = function () {
         var name = document.getElementById("rgName").value.trim();
         var phone = Core.normalizePhone(document.getElementById("rgPhone").value);
-        var parent = Core.normalizePhone(document.getElementById("rgParent").value);
+        var parentEl = document.getElementById("rgParent");
+        var parent = parentEl ? Core.normalizePhone(parentEl.value) : "";
         var gradeId = document.getElementById("rgGrade").value;
-        var pin = document.getElementById("rgPin").value.trim();
         if (name.length < 3) return showErr("rgErr", "اكتب اسم الطالب كامل.");
         if (!Core.isValidMobile(phone)) return showErr("rgErr", "رقم الهاتف غير صحيح (١١ رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015).");
-        if (!Core.isValidMobile(parent)) return showErr("rgErr", "رقم ولي الأمر مطلوب ويكون موبايل صحيح.");
-        if (parent === phone) return showErr("rgErr", "رقم ولي الأمر لازم يكون مختلف عن رقم الطالب.");
-        if (!/^\d{4,6}$/.test(pin)) return showErr("rgErr", "الرقم السري 4 لـ 6 أرقام.");
+        if (parent && !Core.isValidMobile(parent)) return showErr("rgErr", "رقم ولي الأمر غير صحيح — سيبه فاضي أو اكتبه صح.");
+        if (parent && parent === phone) return showErr("rgErr", "رقم ولي الأمر لازم يكون مختلف عن رقم الطالب.");
         if (state.students[phone]) return showErr("rgErr", "هذا الرقم مسجل بالفعل — ادخل به من صفحة الدخول.");
         var btn = document.getElementById("rgBtn");
-        pendingSignup = { name: name, phone: phone, parentPhone: parent, gradeId: gradeId, pinHash: Core.hash(pin), pin: pin };
+        var payload = { name: name, phone: phone, parentPhone: parent, gradeId: gradeId, pinHash: Core.hash(phone), pin: "" };
         if (serverMode()) {
           btn.disabled = true;
-          Cloud.register({ name: name, phone: phone, parentPhone: parent, gradeId: gradeId, pin: pin }).then(function (res) {
+          return Cloud.register({ name: name, phone: phone, parentPhone: parent, gradeId: gradeId, pin: phone }).then(function (res) {
             btn.disabled = false;
             if (!res || res.error) {
               var code = (res && res.data && res.data.error) || "";
               if (code === "already_registered") return showErr("rgErr", "هذا الرقم مسجل بالفعل — ادخل به من صفحة الدخول.");
               return showErr("rgErr", "تعذر التسجيل الآن — تحقق من الاتصال وحاول مرة أخرى.");
             }
-            pendingServerCode = res.code || null;
-            renderVerify();
+            finishSignup(payload);
           });
-          return;
         }
-        pendingCode = Core.makeCode();
-        renderVerify();
+        finishSignup(payload);
       };
     }
   }
