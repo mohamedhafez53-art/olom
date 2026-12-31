@@ -8,8 +8,8 @@ CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-${CF_ACCOUNT_ID:-c2bcc0c96ccf3fc
 export CLOUDFLARE_ACCOUNT_ID
 
 if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
-  echo "السر CLOUDFLARE_API_TOKEN لسه مش موجود — مفيش حاجة تتعمل."
-  exit 0
+  echo "::error::السر CLOUDFLARE_API_TOKEN مش متسجل — مفيش نشر خالص. ضيفه من Settings -> Secrets and variables -> Actions."
+  exit 1
 fi
 
 DB_NAME="olom-db"
@@ -51,6 +51,16 @@ s=re.sub(r'database_id\s*=\s*".*?"', f'database_id = "{sys.argv[1]}"', s)
 open(p,'w',encoding='utf-8').write(s)
 print('wrangler.toml اتظبط')
 PY
+
+# تأكيد إن الـdatabase_id اتكتب فعلاً - لو لسه placeholder يبقى النشر مش هينفع
+if grep -q 'PUT_DATABASE_ID_HERE' wrangler.toml; then
+  echo "::error::wrangler.toml لسه فيه PUT_DATABASE_ID_HERE - الـdatabase_id ماتكتبش، مفيش نشر."
+  exit 1
+fi
+if ! grep -Eq 'database_id[[:space:]]*=[[:space:]]*"[0-9a-fA-F-]{32,36}"' wrangler.toml; then
+  echo "::error::database_id في wrangler.toml مش بالشكل الصح - مفيش نشر."
+  exit 1
+fi
 
 echo "== الجداول"
 npx --yes wrangler@3 d1 execute "$DB_NAME" --remote --file=schema.sql -y
