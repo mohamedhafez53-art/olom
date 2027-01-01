@@ -138,7 +138,7 @@
     app.innerHTML =
       '<div class="auth-wrap screen">' +
         '<div class="auth-hero">' +
-          '<div class="logo-lg"><img src="icon-192.png" alt=""></div>' +
+          '<div class="logo-lg"><img src="logo-inline.png" alt=""></div>' +
           "<h1>" + esc(P.name) + "</h1>" +
           "<p>" + esc(P.tagline) + "</p>" +
         "</div>" +

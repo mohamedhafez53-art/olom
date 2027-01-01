@@ -52,12 +52,10 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: #fff; }
 .brand:visited, .brand:hover { color: #fff; }
 .brand-mark {
-  width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px;
-  background: rgba(255, 255, 255, .1);
-  border: 1px solid rgba(217, 155, 43, .5);
+  width: 38px; height: 38px; flex: 0 0 38px;
   display: grid; place-items: center;
 }
-.brand-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.brand-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .brand-txt { min-width: 0; }
 .brand-name {
   display: block;
@@ -246,11 +244,10 @@ p { margin: 0 0 10px; color: var(--ink-2); }
 .auth-wrap { max-width: 420px; margin: 24px auto; }
 .auth-hero { text-align: center; margin-bottom: 18px; }
 .auth-hero .logo-lg {
-  width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 20px;
-  background: var(--brand); display: grid; place-items: center;
-  box-shadow: 0 10px 24px rgba(13, 59, 79, .25);
+  width: 68px; height: 68px; margin: 0 auto 12px;
+  display: grid; place-items: center;
 }
-.auth-hero .logo-lg img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.auth-hero .logo-lg img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .auth-hero h1 { font-size: 19px; margin-bottom: 4px; }
 .auth-hero p { font-size: 13.5px; }
 

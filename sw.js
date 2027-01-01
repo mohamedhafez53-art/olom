@@ -1,6 +1,6 @@
 /* كاش بسيط: الملفات الأساسية بتتخزن أول مرة وبعدها بتفتح من غير نت */
-var CACHE = "olom-v46";
-var SHELL = ["./", "./index.html", "./app.css?v=37", "./app.js?v=37", "./core.js?v=37", "./data.js?v=37", "./cloud.js?v=37", "./config.js?v=37", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./favicon-32.png", "./favicon-16.png"];
+var CACHE = "olom-v47";
+var SHELL = ["./", "./index.html", "./app.css?v=38", "./app.js?v=38", "./core.js?v=38", "./data.js?v=38", "./cloud.js?v=38", "./config.js?v=38", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./logo-inline.png", "./favicon-32.png", "./favicon-16.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
