@@ -57,7 +57,7 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; }
   border: 1px solid rgba(217, 155, 43, .5);
   display: grid; place-items: center;
 }
-.brand-mark svg { width: 22px; height: 22px; }
+.brand-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
 .brand-txt { min-width: 0; }
 .brand-name {
   display: block;
@@ -250,7 +250,7 @@ p { margin: 0 0 10px; color: var(--ink-2); }
   background: var(--brand); display: grid; place-items: center;
   box-shadow: 0 10px 24px rgba(13, 59, 79, .25);
 }
-.auth-hero .logo-lg svg { width: 38px; height: 38px; }
+.auth-hero .logo-lg img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
 .auth-hero h1 { font-size: 19px; margin-bottom: 4px; }
 .auth-hero p { font-size: 13.5px; }
 

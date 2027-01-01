@@ -138,7 +138,7 @@
     app.innerHTML =
       '<div class="auth-wrap screen">' +
         '<div class="auth-hero">' +
-          '<div class="logo-lg"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.4" fill="#d99b2b"/><ellipse cx="12" cy="12" rx="10" ry="4.3" stroke="#fff" stroke-width="1.3" opacity=".9"/><ellipse cx="12" cy="12" rx="10" ry="4.3" stroke="#fff" stroke-width="1.3" opacity=".9" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.3" stroke="#fff" stroke-width="1.3" opacity=".9" transform="rotate(120 12 12)"/></svg></div>' +
+          '<div class="logo-lg"><img src="icon-192.png" alt=""></div>' +
           "<h1>" + esc(P.name) + "</h1>" +
           "<p>" + esc(P.tagline) + "</p>" +
         "</div>" +
